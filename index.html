@@ -565,6 +565,95 @@
   /* 词表页：固定视口，滚动只发生在列表内，底部导航常驻 */
   #app.list{height:100vh;height:100dvh;overflow:hidden;}
   #app.list .scroll{flex:1 1 auto;min-height:0;overflow-y:auto;}
+
+  /* 词书页：重新开始当前词书 + 弹窗二次确认 */
+  .restartzone{margin:16px 16px 0;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;
+    background:var(--card);text-align:center;}
+  .restartzone p{margin:0 0 11px;font-size:12.5px;color:var(--ink-soft);line-height:1.6;}
+  .restartzone .btn{font-size:15px;}
+  .modal-mask{position:fixed;inset:0;z-index:9999;background:#1624149c;display:flex;align-items:center;
+    justify-content:center;padding:22px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+  .modal-box{max-width:344px;width:100%;background:var(--card);border:2px solid var(--line);
+    border-radius:18px 8px 18px 8px/8px 18px 8px 18px;padding:22px 20px 20px;box-shadow:0 18px 50px #0004;}
+  .modal-box .mt{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:10px;}
+  .modal-box p{font-size:13.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 10px;}
+  .modal-box p.mw{font-size:12px;color:var(--bad);}
+  .modal-box .mbtns{display:flex;gap:10px;margin-top:16px;}
+  .modal-box .btn{font-size:15px;padding:12px 8px;}
+
+  /* ===== 字体加大加粗：分设备覆盖，保持布局零位移 ===== */
+  @media (max-width:759px){
+    body{font-size:16px;font-weight:500;letter-spacing:.1px;}
+    .topbar .title{font-size:18px;}
+    .topbar .meta,.prog,.footnote,.rvstat{font-size:13px;}
+    .wordcard .kicker{font-size:15px;}
+    .wordcard .en{font-size:35px;}
+    .wordcard .en.m{font-size:26px;}
+    .wordcard .en.l{font-size:20px;}
+    .wordcard .ph{font-size:15.5px;}
+    .wordcard.compact .en{font-size:28px;}
+    .wordcard.compact .en.m{font-size:22px;}
+    .wordcard.compact .en.l{font-size:18px;}
+    .wordcard.compact .ph{font-size:13px;}
+    .opt{font-size:18.5px;font-weight:600;}
+    .opt::before{font-size:16px;}
+    .quizslot>.opt{font-size:17px;}
+    .defbox .zh{font-size:26px;}
+    .defbox .extra{font-size:13.5px;line-height:1.6;}
+    .defbox .rst,.defbox .tip{font-size:13.5px;}
+    .answerbar{font-size:14.5px;}
+    .answerbar .val{font-size:16.5px;}
+    .btn{font-size:17px;}
+    .footbar .btn.miss{font-size:15px;}
+    .footbar .rvflag{font-size:13px;}
+    .judge{font-size:20.5px;}
+    .judge small{font-size:12px;}
+    .hhero h1{font-size:33px;}
+    .quotecard .q{font-size:17px;}
+    .bigbtn .t1{font-size:18px;}
+    .bigbtn .t2{font-size:12px;}
+    .dn b{font-size:20px;}
+    .dn span{font-size:10.5px;}
+    .dhl,.dhr{font-size:11px;}
+    .chip,.pickernote,.bookopt .ba2{font-size:13px;}
+    .bookopt .bn2{font-size:18px;}
+    .chap .cn .t{font-size:16px;}
+    .chap .cn .s{font-size:13px;}
+    .favitem .fe .e,.wlrow .we{font-size:17px;}
+    .favitem .fe .m,.wlrow .wm{font-size:14px;}
+  }
+  @media (min-width:760px){
+    body{font-size:16px;font-weight:500;letter-spacing:.1px;}
+    .topbar .title{font-size:20px;}
+    .topbar .meta,.prog,.footnote,.rvstat{font-size:14px;}
+    .wordcard .kicker{font-size:17px;}
+    .wordcard .en{font-size:46px;}
+    .wordcard .en.m{font-size:35px;}
+    .wordcard .en.l{font-size:27px;}
+    .wordcard .ph{font-size:17px;}
+    .wordcard.compact .en{font-size:29px;}
+    .opt{font-size:19px;font-weight:600;}
+    .opt::before{font-size:17px;}
+    .quizslot>.opt{font-size:18px;}
+    .defbox .zh{font-size:28px;}
+    .defbox .extra{font-size:14.5px;line-height:1.62;}
+    .defbox .rst,.defbox .tip{font-size:14.5px;}
+    .answerbar{font-size:15.5px;}
+    .answerbar .val{font-size:17.5px;}
+    .btn{font-size:18px;}
+    .judge{font-size:22px;}
+    .judge small{font-size:12.5px;}
+    .hhero h1{font-size:38px;}
+    .quotecard .q{font-size:20px;}
+    .bigbtn .t1{font-size:18px;}
+    .bigbtn .t2{font-size:12px;}
+    .dn b{font-size:26px;}
+    .dn span{font-size:11.5px;}
+    .chip,.pickernote,.bookopt .ba2{font-size:13.5px;}
+    .bookopt .bn2{font-size:19px;}
+    .chap .cn .t{font-size:17px;}
+    .chap .cn .s{font-size:13.5px;}
+  }
 </style>
 </head>
 <body>
@@ -1449,6 +1538,10 @@ function startSession(bid, mode, ids, pos){
            opts:      resume && r.opts       ? cp(r.opts)       : {},
            cards:     resume && r.cards      ? cp(r.cards)      : {},
            cardsOrder:resume && r.cardsOrder ? cp(r.cardsOrder) : [],
+           loop:      resume && r.loop       ? cp(r.loop)       : [],
+           loopRound: resume && r.loopRound  ? r.loopRound      : 0,
+           reinforce: resume && r.reinforce  ? cp(r.reinforce)  : {},
+           reinforced:resume && r.reinforced ? r.reinforced     : 0,
            recheck:null };
   renderStudy();
 }
@@ -1486,7 +1579,9 @@ function savePos(){
   }
   state[sess.bid].newRound = {
     ids:q, pos, done:false,
-    answered:cp(sess.answered), opts, cards, cardsOrder:order
+    answered:cp(sess.answered), opts, cards, cardsOrder:order,
+    loop:cp(sess.loop||[]), loopRound:sess.loopRound||0,
+    reinforce:cp(sess.reinforce||{}), reinforced:sess.reinforced||0
   };
   saveState();
 }
@@ -1494,6 +1589,50 @@ function finishRound(){
   if(!sess || sess.mode!=="study") return;
   state[sess.bid].newRound = { ids:sess.queue, pos:sess.queue.length, done:true };
   saveState();
+}
+/* ---------- 背新词：答错词的「间隔重复」强化调度 ----------
+   答错 / 选不会的词不再等整轮背完才统一巩固：
+   随机隔 4/5/6 个词插回队列 → 先考选择题 → 选对后再隔几个词考纯判断 →
+   判断「不会」就回到选择题，练到会为止（单个词最多 REIN_MAX 次，防死循环）。 */
+const REIN_MAX = 8;
+function randGap(){ return 4 + Math.floor(Math.random()*3); }   // 4 / 5 / 6
+function scheduleReinforce(id, stage){
+  if(sess.mode!=="study") return;
+  if(!sess.reinforce) sess.reinforce={};
+  const old=sess.reinforce[id]||{rounds:0};
+  const rounds=(old.rounds||0)+1;
+  if(rounds > REIN_MAX){ delete sess.reinforce[id]; return; }   // 最多 REIN_MAX 次，超过就放过
+  sess.reinforce[id]={ stage, wait:randGap(), active:true, inserted:false, rounds };
+}
+function finishReinforce(id){
+  if(sess.reinforce) delete sess.reinforce[id];
+  sess.reinforced=(sess.reinforced||0)+1;
+}
+/* 每推进一个词调用：到期的强化任务插到「当前位置之后」，下几题就会遇到 */
+function tickReinforce(){
+  if(!sess.reinforce) return;
+  const due=[];
+  for(const id in sess.reinforce){
+    const r=sess.reinforce[id];
+    if(!r.active || r.inserted) continue;
+    r.wait--;
+    if(r.wait<=0){ r.inserted=true; due.push(id); }
+  }
+  due.forEach(id=>{
+    if(sess.queue.indexOf(id, sess.pos+1)<0) sess.queue.splice(sess.pos+1, 0, id);
+    delete sess.answered[id];          // 插回来重新出题、重新显示选项
+  });
+}
+/* 背到队尾时，把还没练会的强化词排到队尾后继续，直到全部过关 */
+function advanceStudy(){
+  if(!sess || sess.mode!=="study") return;
+  const pending=Object.keys(sess.reinforce||{}).filter(k=>sess.reinforce[k].active);
+  if(pending.length){
+    pending.forEach(id=>{ sess.reinforce[id].wait=0; sess.reinforce[id].inserted=false; });
+    tickReinforce();
+    if(sess.pos < sess.queue.length-1){ savePos(); renderStudy(); return; }
+  }
+  finishRound(); renderDone();
 }
 
 /* ---------- 复习会话：循环队列 ---------- */
@@ -1521,6 +1660,8 @@ function snapSess(){
   return {
     queue:cp(sess.queue), pos:sess.pos, answered:cp(sess.answered), ans:cp(sess.ans), opts:cp(sess.opts),
     passed:sess.passed, loops:sess.loops, total:sess.total, overdue:sess.overdue,
+    loop:cp(sess.loop||[]), loopRound:sess.loopRound||0,
+    reinforce:cp(sess.reinforce||{}), reinforced:sess.reinforced||0,
     newRound:cp(state[sess.bid].newRound)
   };
 }
@@ -1580,6 +1721,10 @@ function doRecheck(miss){
   if(restore.loops!==undefined) sess.loops=restore.loops;
   if(restore.total!==undefined) sess.total=restore.total;
   if(restore.overdue!==undefined) sess.overdue=restore.overdue;
+  if(restore.loop!==undefined) sess.loop=cp(restore.loop);
+  if(restore.loopRound!==undefined) sess.loopRound=restore.loopRound;
+  if(restore.reinforce!==undefined) sess.reinforce=cp(restore.reinforce);
+  if(restore.reinforced!==undefined) sess.reinforced=restore.reinforced;
   state[bid].newRound=restore.newRound;
   if(miss){
     if(sess.mode==="review"){
@@ -1590,6 +1735,7 @@ function doRecheck(miss){
     } else {
       record(bid,id,false);
       sess.answered[id]={choice:-1, correct:false, skip:true};
+      scheduleReinforce(id,"quiz");   // 改判记错 → 隔几个词再考一遍
       sess.cards[id]={ph:"study", result:{correct:false, skip:true},
         beforeP:cp(card.beforeP), beforeNR:cp(card.beforeNR), afterP:cp(state[bid].p[id])};
     }
@@ -1863,15 +2009,20 @@ function renderBookPicker(){
       <span data-act="fav" data-bid="${bid}">收藏夹</span>
       <span data-act="wrong" data-bid="${bid}">错词本</span>
     </div>
+    <div class="restartzone">
+      <p>这一本想从头再背？<br>只重置《${b.title}》，另一本词书不受影响。</p>
+      <div class="btn" data-act="restart-ask">↺ 重新开始《${b.title}》</div>
+    </div>
     <div class="dangerzone">
       <p>需要清空全部学习进度？<br>会先进二次确认页，不怕误点。</p>
       <div class="btn sec" data-act="reset">管理进度 ›</div>
     </div>
-    <div class="spacer"></div>`;
+    <div class="spacer"></div>${restartModalHtml()}`;
 }
 
 /* ============ 词书词表：按章节浏览 / 关键词查找 / 直接收藏 ============ */
 let wlView = { bid:"cell", ci:null, kw:"" };
+let modalKind = null;   // 词书页弹窗状态：null | "restart"
 function wordRowsHtml(bid, terms){
   return terms.map(t=>{
     const p=getP(bid,t._id);
@@ -1933,6 +2084,28 @@ function renderWordList(bid, ci, kw){
     </div>`;
 }
 
+/* ============ 重新开始当前词书：弹窗二次确认 ============ */
+function restartModalHtml(){
+  if(!modalKind) return '';
+  const bid=curBook();
+  return `<div class="modal-mask">
+    <div class="modal-box">
+      <div class="mt">↺ 重新开始《${DATA[bid].title}》？</div>
+      <p>这本词书的掌握进度、复习计划、错词和每日统计都会清空，将从第一个词重新背。<b>另一本词书完全不受影响。</b></p>
+      <p class="mw">此操作无法撤销，所以先经过这一步确认。按「取消」什么都不会改变。</p>
+      <div class="mbtns">
+        <div class="btn sec" data-act="modal-cancel">取消</div>
+        <div class="btn danger" data-act="restart-yes">确定重新开始</div>
+      </div>
+    </div>
+  </div>`;
+}
+function restartBook(bid){
+  if(!DATA[bid]) return;
+  state[bid]={p:{}};                                  // 当前这本回到全新（含 newRound 一并清掉）
+  if(state.daily) for(const d in state.daily){ if(state.daily[d]) delete state.daily[d][bid]; }
+  try{ saveState(); }catch(e){}
+}
 /* ============ 清空进度：页面内二次确认，避免误触 ============ */
 function renderResetConfirm(){
   sess=null; setView("");
@@ -1965,11 +2138,16 @@ function renderStudy(){
   const ans=sess.answered[id];
   const opts=optionsFor(term);
   const keys=['A','B','C','D'];
+  const rin=(sess.mode==="study"&&sess.reinforce)?sess.reinforce[id]:null;
+  const isRQ=!!(rin&&rin.active&&rin.inserted);      // 当前是间隔巩固题
+  const isJudge=isRQ&&rin.stage==="judge";           // 纯判断：只看单词想意思
 
   let slot='';
   if(ans){
     // 选完后 A/B/C/D 全部移除，槽位里只保留一个释义展示框
-    const st = ans.correct ? '✓ 答对了' : ans.skip ? '✎ 还没记住，记一下' : '✗ 答错了，看正确答案';
+    const st = ans.judge
+      ? (ans.know ? '✓ 想起来了，这个词过关' : '✗ 还没记住 · 隔几个词再考你一次')
+      : ans.correct ? '✓ 答对了' : ans.skip ? '✎ 还没记住，记一下' : '✗ 答错了，看正确答案';
     slot = `<div class="defbox study-def">
       <div class="dk">ANSWER · 正确释义</div>
       <div class="zh"><mark>${esc(term.m)}</mark></div>
@@ -1977,13 +2155,20 @@ function renderStudy(){
       <div class="rst ${ans.correct?'':'bad'}">${st}</div>
       <div class="extra"><b>✎ 小注</b> ${briefNote(term)}</div>
     </div>`;
+  } else if(isJudge){
+    slot = `<div class="judgerow">
+      <button class="judge yes" data-act="study-judge" data-v="1">✓ 会<small>记得这个意思</small></button>
+      <button class="judge no" data-act="study-judge" data-v="0">✗ 不会<small>想不起来了</small></button>
+    </div>`;
   } else {
     opts.forEach((o,i)=>{
       slot += `<button class="opt" data-act="choose" data-i="${i}" data-k="${keys[i]}" data-m="${esc(o)}">${esc(o)}</button>`;
     });
   }
 
-  const foot = `
+  const foot = isJudge && !ans
+    ? `<div class="footbar"><div class="footnote">先自己想意思，再点「会 / 不会」对答案</div></div>`
+    : `
     <div class="footbar">
       <button class="btn miss" data-act="skip" ${ans?'disabled':''}>${ans?'已看答案':'我选不会'}</button>
       ${sess.pos<total-1
@@ -2000,20 +2185,20 @@ function renderStudy(){
       <button class="undo" data-act="undo" title="返回上一页，可把蒙对的改成记错了" ${canUndo()?'':'disabled'}>↶ 撤回</button>
     </div>
     <div class="progwrap">
-      <div class="prog"><span class="mode">${sess.mode==='review'?'复习':sess.mode==='fav'?'收藏夹':sess.mode==='wrong'?'错词重练':'背新词'}</span><span>${term._ch}</span></div>
+      <div class="prog"><span class="mode">${sess.mode==='review'?'复习':sess.mode==='fav'?'收藏夹':sess.mode==='wrong'?'错词重练':'背新词'}${isRQ?' · '+(isJudge?'再确认':'间隔巩固'):''}</span><span>${term._ch}</span></div>
       <div class="bar"><i style="width:${Math.round(pos/total*100)}%"></i></div>
     </div>
     <div class="scroll">
-      <div class="paper wordcard">
+      <div class="paper wordcard${isRQ&&!isJudge?' compact':''}">
         <span class="tape ${bid==='bio'?'o':''}"></span>
         <button class="star ${p.fav?'on':''}" data-act="fav-toggle" title="收藏">${p.fav?'★':'☆'}</button>
-        <div class="kicker">English</div>
+        <div class="kicker">${isRQ?(isJudge?'Recall · 再确认':'Reinforce · 间隔巩固'):'English'}</div>
         <div class="en ${term.e.length>40?'l':term.e.length>26?'m':''}">${esc(term.e)}</div>
         ${term.p&&term.p!=='/'?`<div class="ph">${esc(term.p)}</div>`:''}
         <span class="ill illcorner">${ILL[cornerIll]}</span>
       </div>
-      <div class="slot">${slot}</div>
-      <div class="spacer" style="height:12px"></div>
+      <div class="slot${isRQ&&!isJudge?' quizslot':''}">${slot}</div>
+      <div class="spacer" style="height:${isRQ&&!isJudge?4:12}px"></div>
     </div>
     ${foot}`;
   savePos();   // 每次渲染都同步选项缓存 / 作答缓存，刷新前后选项顺序与答案状态完全一致
@@ -2128,8 +2313,10 @@ function renderReview(){
 function renderDone(){
   const bid=sess.bid, b=DATA[bid];
   setView("");
-  let correct=0,total=0;
-  sess.queue.forEach(id=>{ const a=sess.answered[id]; if(a){ total++; if(a.correct) correct++; } });
+  const ds=dayStat(bid);
+  const doneIds=sess.queue.filter(id=>sess.answered[id]);
+  const total = ds.n || doneIds.length;
+  const correct = ds.ok || doneIds.filter(id=>sess.answered[id].correct).length;
   const acc = total? Math.round(correct/total*100):0;
   const m = masteryOf(bid);
   app.innerHTML = `
@@ -2138,6 +2325,7 @@ function renderDone(){
       <h2>本轮完成！</h2>
       <p>${b.title} · 本次答对 ${correct}/${total}（${acc}%）</p>
       <p>全书掌握度 ${m}%　·　答对的词下次不会再从头背</p>
+      ${sess.reinforced?`<p style="font-size:13px">间隔巩固 ${sess.reinforced} 词 · 隔 4–6 个词插回来重考，练会为止</p>`:''}
       <div class="home-actions" style="max-width:360px;margin:10px auto 0;flex-direction:column;gap:10px">
         <div class="btn primary" data-act="new" data-bid="${bid}">继续背新词 ›</div>
         <div class="paper btn sec" style="border-radius:14px" data-act="review" data-bid="${bid}">去复习</div>
@@ -2274,6 +2462,22 @@ app.addEventListener("click", e=>{
   if(act==="new"){ startNew(bid); return; }
   if(act==="review"){ startReview(bid); return; }
 
+  /* —— 间隔巩固的纯判断：只看单词想意思 —— */
+  if(act==="study-judge"){
+    if(!sess || sess.mode==="review" || sess.ans) return;
+    const id=currentTerm()._id;
+    const r=sess.reinforce && sess.reinforce[id];
+    if(!r || !r.active || !r.inserted || r.stage!=="judge") return;
+    if(sess.answered[id]) return;
+    const know = el.dataset.v==="1";
+    sess.answered[id]={ choice:-1, correct:know, skip:false, judge:true, know };
+    recordCard(id, { ph:"study-judge", result:{ correct:know, know:know }, beforeP:cp(state[sess.bid].p[id]) });
+    record(sess.bid, id, know);
+    if(know) finishReinforce(id); else scheduleReinforce(id,"quiz");
+    logDay(sess.bid,"new",know);
+    if(sess.cards[id]) sess.cards[id].afterP=cp(state[sess.bid].p[id]);
+    renderStudy(); return;
+  }
   /* —— 背新词作答 —— */
   if(act==="choose" || act==="skip"){
     if(!sess || sess.mode==="review") return;
@@ -2291,6 +2495,14 @@ app.addEventListener("click", e=>{
       sess.answered[id]={choice:-1, correct:false, skip:true};
       record(b,id,false);
     }
+    const rin=sess.reinforce && sess.reinforce[id];
+    const isRQ=!!(rin && rin.active && rin.inserted);
+    if(isRQ){
+      // 强化选择题：选对 → 隔几个词改考纯判断；还错 → 隔几个词再考选择题
+      scheduleReinforce(id, correct ? "judge" : "quiz");
+    } else if(!correct){
+      scheduleReinforce(id,"quiz");    // 初次答错/不会 → 隔 4/5/6 个词插回来考选择题
+    }
     logDay(b,"new",correct);
     sess.cards[id].afterP = cp(state[b].p[id]);
     renderStudy(); return;   // renderStudy() 末尾统一落盘，避免一次点击序列化两遍
@@ -2302,11 +2514,13 @@ app.addEventListener("click", e=>{
     (sess.mode==="review" ? renderReview() : renderStudy()); return;
   }
   if(act==="next"){
-    if(sess && sess.mode!=="review" && sess.pos<sess.queue.length-1){ sess.pos++; savePos(); renderStudy(); }
+    if(sess && sess.mode!=="review" && sess.pos<sess.queue.length-1){
+      sess.pos++; tickReinforce(); savePos(); renderStudy();
+    }
     return;
   }
   if(act==="finish"){
-    if(sess && sess.mode!=="review"){ finishRound(); renderDone(); }
+    if(sess && sess.mode!=="review"){ advanceStudy(); }
     return;
   }
 
@@ -2356,6 +2570,9 @@ app.addEventListener("click", e=>{
     const p=getP(bid,el.dataset.id); p.fav=!p.fav; saveP(bid,el.dataset.id,p);
     renderWordList(bid, wlView.ci, wlView.kw); return;
   }
+  if(act==="restart-ask"){ modalKind="restart"; renderBookPicker(); return; }
+  if(act==="modal-cancel"){ modalKind=null; renderBookPicker(); return; }
+  if(act==="restart-yes"){ restartBook(curBook()); modalKind=null; renderBookPicker(); return; }
   if(act==="reset"){ renderResetConfirm(); return; }
   if(act==="reset-yes"){
     const keep=state.curBook;
