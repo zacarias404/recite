@@ -58,7 +58,7 @@
     .topbar{padding:18px 26px 6px;}
     .topbar .title{font-size:19px;}
     .progwrap{padding:10px 30px 0;}
-    .wordcard{margin:14px 30px;padding:34px 34px 28px;}
+    .wordcard{margin:10px 30px 0;padding:16px 26px 14px;}
     .wordcard .en{font-size:44px;}
     .wordcard .en.m{font-size:33px;}
     .wordcard .en.l{font-size:26px;}
@@ -203,7 +203,7 @@
     font-family:var(--hand-en);letter-spacing:.8px;}
   .prog .mode{font-family:var(--hand);font-size:14px;color:var(--green-deep);}
 
-  .wordcard{margin:10px 16px;padding:26px 22px 22px;}
+  .wordcard{margin:9px 16px 0;padding:14px 20px 12px;}
   .wordcard .kicker{font-family:var(--hand-en);font-size:15px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;}
   .wordcard .en{font-size:33px;font-weight:800;line-height:1.15;margin:4px 0 4px;letter-spacing:.3px;word-break:break-word;}
   /* 长术语自适应字号，避免挤成一团 */
@@ -306,21 +306,16 @@
 
   /* 固定槽位：选项 / 判断 / 释义都在同一区域内就地替换，不新增占位行 */
   .slot{margin:11px 16px 0;min-height:320px;display:flex;flex-direction:column;justify-content:center;}
-  .slot > .opt{margin:0 0 9px;}
+  .slot > .opt{margin:0 0 8px;}
   .slot > .answerbar,.slot > .defbox,.slot > .judgerow{margin:3px 0 0;}
   /* 揭晓答案后释义框上移，紧跟单词卡，别沉在页面中下部（纯视觉位移，不改文档流） */
   .slot > .defbox{transform:translateY(-44px);}
   /* 记错强化选择题：单词卡压缩、选项区顶部对齐，4 个选项首屏可见，不用滑动 */
-  .wordcard.compact{min-height:100px;margin:8px 16px 0;padding:14px 20px 12px;}
-  .wordcard.compact .kicker{font-size:12px;letter-spacing:1.5px;}
-  .wordcard.compact .en{font-size:26px;margin:2px 0;}
-  .wordcard.compact .en.m{font-size:21px;}
-  .wordcard.compact .en.l{font-size:17px;}
-  .wordcard.compact .ph{font-size:12.5px;margin-bottom:0;}
+  /* 间隔巩固卡片：与普通背词同一套样式（紧凑留白 + 不变小的字号） */
+  .wordcard.compact{margin:9px 16px 0;}
   .wordcard.compact .illcorner{width:40px;height:52px;right:12px;bottom:10px;}
-  .slot.quizslot{min-height:0;height:276px;margin-top:8px;justify-content:flex-start;}
-  .slot.quizslot > .opt{padding:13px 18px 13px 24px;font-size:16px;margin-bottom:8px;}
-  .slot.quizslot > .opt::before{width:22px;height:22px;line-height:22px;font-size:13px;}
+  /* 间隔巩固选项区：与普通背词一致（字号不再缩小、间距一致） */
+  .slot.quizslot{margin-top:9px;}
   .slot.quizslot > .answerbar{height:44px;}
   /* 选完后只剩一个展示框，高度固定，避免撑开页面 */
   .defbox.study-def{min-height:176px;display:flex;flex-direction:column;justify-content:center;}
@@ -335,7 +330,7 @@
   .answerbar .st{margin-left:auto;font-size:12.5px;font-weight:800;flex:0 0 auto;}
   .answerbar .st.ok{color:var(--green-deep);}
   .answerbar .st.bad{color:var(--bad);}
-  .wordcard{min-height:168px;}
+  .wordcard{min-height:0;}
 
   /* 复习：纯判断按钮 */
   .judgerow{display:flex;gap:12px;}
@@ -362,30 +357,45 @@
   .homebg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
   .homebg .wash{position:absolute;right:-120px;top:-110px;width:340px;height:340px;border-radius:50%;background:#e8f2e6;opacity:.55;}
   .homebg .wash2{position:absolute;left:-90px;bottom:-70px;width:260px;height:260px;border-radius:50%;background:#fbeedd;opacity:.4;}
-  .homebg .bgill{position:absolute;color:var(--green);opacity:.13;}
-  .homebg .bgill.a{width:110px;height:170px;left:-24px;top:120px;transform:rotate(-12deg);}
-  .homebg .bgill.b{width:120px;height:120px;right:-18px;bottom:110px;transform:rotate(14deg);color:var(--orange);opacity:.12;}
-  .homebg .bgill.c{width:96px;height:96px;right:26px;top:210px;opacity:.1;}
   .homebg .bggrid{position:absolute;inset:0;background-image:radial-gradient(#7a9a7a22 1px,transparent 1px);
-    background-size:22px 22px;opacity:.5;}
+    background-size:22px 22px;opacity:.42;}
+  /* 细胞图鉴背景：图标 + FIG 编号 + 名称 + 功能，统一线描、淡雅不抢内容 */
+  .homebg .bgfig{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;}
+  .homebg .bgfig .fgill{display:block;color:var(--green);opacity:.15;}
+  .homebg .bgfig .fgill svg{width:100%;height:100%;display:block;}
+  .homebg .bgfig .fgno{font-family:var(--hand-en);font-size:10px;letter-spacing:1.5px;font-weight:700;color:var(--orange);opacity:.42;line-height:1.1;}
+  .homebg .bgfig .fgname{font-size:12.5px;font-weight:800;color:var(--green-deep);opacity:.26;letter-spacing:1px;line-height:1.15;}
+  .homebg .bgfig .fgdesc{font-family:var(--hand);font-size:10.5px;color:var(--ink-soft);opacity:.3;white-space:nowrap;}
+  .homebg .bgfig.f1{left:-20px;top:300px;width:108px;transform:rotate(-6deg);}
+  .homebg .bgfig.f1 .fgill{width:88px;height:88px;}
+  .homebg .bgfig.f2{right:-16px;top:335px;width:98px;transform:rotate(5deg);}
+  .homebg .bgfig.f2 .fgill{width:76px;height:76px;}
+  .homebg .bgfig.f3{right:-14px;bottom:60px;width:104px;transform:rotate(-4deg);}
+  .homebg .bgfig.f3 .fgill{width:100px;height:66px;}
+  .homebg .bgfig.f4{left:-16px;bottom:88px;width:104px;transform:rotate(4deg);}
+  .homebg .bgfig.f4 .fgill{width:96px;height:74px;}
+  .homebg .bgscribble{position:absolute;font-family:var(--hand-en);color:var(--green-deep);opacity:.2;letter-spacing:1px;white-space:nowrap;}
+  .homebg .bgscribble.s1{font-size:14px;right:12px;top:96px;transform:rotate(-8deg);}
+  .homebg .bgscribble.s2{font-family:var(--hand);font-size:12.5px;left:16px;bottom:104px;transform:rotate(-5deg);}
   .homewrap{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:18px 22px 22px;}
-  .hometop{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-  .htag{font-family:var(--hand-en);font-size:13px;letter-spacing:2.5px;color:var(--green-deep);font-weight:700;}
+  .hhero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .hhero-acts{display:flex;gap:8px;flex:0 0 auto;}
   .pickbtn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:700;
     padding:8px 13px;border-radius:20px;cursor:pointer;box-shadow:0 2px 0 #00000008;}
   .pickbtn:active{background:#42995810;}
-  .hhero{margin-top:54px;}
-  .hkick{font-family:var(--hand-en);font-size:15px;letter-spacing:4px;color:var(--orange);font-weight:700;}
+  .hhero{margin-top:8px;}
+  .hkick{font-family:var(--hand-en);font-size:13px;letter-spacing:2px;color:var(--orange);font-weight:700;}
   .hhero h1{font-size:37px;line-height:1.24;margin:10px 0 10px;font-weight:900;letter-spacing:1px;}
   .hhero h1 em{font-style:normal;color:var(--green);background:linear-gradient(transparent 62%,var(--hl) 62%);}
   .hhero .cur{font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:7px;}
   .hhero .cur i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;}
-  .quotecard{margin:26px 0 0;padding:22px 20px 18px;min-height:132px;display:flex;flex-direction:column;justify-content:center;}
+  .quotecard{margin:18px 0 0;padding:16px 20px 14px;min-height:0;display:flex;flex-direction:column;justify-content:center;}
   .quotecard .qmark{font-family:var(--hand-en);font-size:40px;line-height:.6;color:var(--orange);opacity:.7;}
   .quotecard .q{font-family:var(--hand-en);font-size:19px;line-height:1.45;font-weight:700;margin-top:6px;}
   .quotecard .sub{font-size:13px;color:var(--ink-soft);margin-top:6px;}
   .quotecard .by{font-family:var(--hand-en);font-size:12.5px;color:var(--green-deep);margin-top:8px;text-align:right;}
-  .bigbtns{display:flex;flex-direction:column;gap:12px;margin-top:22px;}
+  .quotecard .bywho{font-size:11.5px;color:var(--green-deep);opacity:.9;text-align:right;margin-top:4px;line-height:1.35;font-weight:600;}
+  .bigbtns{display:flex;flex-direction:column;gap:10px;margin-top:15px;}
   .bigbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
     border:2px solid var(--line);border-radius:16px 6px 16px 6px/6px 16px 6px 16px;padding:16px 18px;background:var(--card);}
   .bigbtn:active{transform:translateY(1px);}
@@ -417,7 +427,7 @@
 
   @media (min-width:760px){
     #app.home .homewrap{padding:26px 40px 34px;}
-    .hhero{margin-top:72px;}
+    .hhero{margin-top:10px;}
     .hhero h1{font-size:46px;}
     .quotecard{max-width:560px;padding:26px 28px;}
     .bigbtns{flex-direction:row;gap:16px;max-width:640px;}
@@ -429,14 +439,13 @@
     .defbox.study-def{min-height:196px;}
     .slot > .defbox{transform:translateY(-52px);}
     .rvstat{margin:12px 30px 0;}
-    .wordcard.compact{margin:8px 30px 0;padding:14px 28px 12px;}
-    .slot.quizslot{margin:8px 30px 0;}
-    .slot.quizslot > .opt{padding:13px 22px;}
+    .wordcard.compact{margin:10px 30px 0;padding:16px 26px 14px;}
+    .slot.quizslot{margin-top:9px;}
     .pickerhead,.pickerlist,.pickernote{padding-left:40px;padding-right:40px;}
   }
 
   /* ===== 每日统计卡 ===== */
-  .daycard{margin:16px 0 0;padding:14px 16px 12px;}
+  .daycard{margin:11px 0 0;padding:11px 16px 9px;}
   .daycard .dh{display:flex;align-items:center;justify-content:space-between;gap:8px;}
   .dhl{font-family:var(--hand-en);font-size:11.5px;letter-spacing:2px;color:var(--green-deep);font-weight:700;}
   .dhr{font-size:11.5px;color:var(--orange);font-weight:700;}
@@ -495,35 +504,43 @@
   @media (min-width:760px){
     #app{z-index:1;}
     .paddeco{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-    .paddeco .pdill{position:absolute;color:var(--green);opacity:.13;}
-    .paddeco .pdill svg{width:100%;height:100%;}
-    .paddeco .pdill.a{left:clamp(6px,2.2vw,30px);top:14%;width:clamp(90px,10vw,140px);
-      height:clamp(150px,17vw,230px);transform:rotate(-8deg);}
-    .paddeco .pdill.b{right:clamp(6px,2vw,28px);top:11%;width:clamp(90px,10vw,140px);
-      height:clamp(90px,10vw,140px);color:var(--orange);opacity:.12;transform:rotate(9deg);}
-    .paddeco .pdill.c{right:clamp(14px,3vw,44px);bottom:12%;width:clamp(80px,9vw,120px);
-      height:clamp(80px,9vw,120px);opacity:.1;}
-    .paddeco .pdline{position:absolute;top:8%;bottom:8%;width:0;border-left:1.5px dashed #7ba08355;}
-    .paddeco .pdline.l{left:clamp(150px,15vw,210px);}
-    .paddeco .pdline.r{right:clamp(150px,15vw,210px);}
-    .paddeco .pdtag{position:absolute;font-family:var(--hand-en);font-size:10.5px;letter-spacing:2.5px;
-      color:var(--green-deep);opacity:.42;writing-mode:vertical-rl;white-space:nowrap;}
-    .paddeco .pdtag.l{left:clamp(158px,16vw,220px);top:18%;}
-    .paddeco .pdtag.r{right:clamp(158px,16vw,220px);bottom:20%;transform:rotate(180deg);color:var(--orange);}
-    .paddeco .pdnote{position:absolute;font-size:12.5px;color:var(--ink-soft);opacity:.5;
+    /* 细胞图鉴：教科书式标注（图号+图标+中文名+功能），有学科感又不抢内容 */
+    .paddeco .pdspec{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;}
+    .paddeco .pdspec .specno{font-family:var(--hand-en);font-size:9.5px;letter-spacing:1.5px;
+      color:var(--orange);opacity:.6;font-weight:700;line-height:1.1;}
+    .paddeco .pdspec .specill{display:block;color:var(--green);opacity:.2;}
+    .paddeco .pdspec .specill svg{width:100%;height:100%;display:block;}
+    .paddeco .pdspec .specname{font-size:13px;font-weight:800;color:var(--green-deep);opacity:.6;letter-spacing:1px;line-height:1.15;}
+    .paddeco .pdspec .specdesc{font-family:var(--hand);font-size:11px;color:var(--ink-soft);opacity:.62;white-space:nowrap;}
+    .paddeco .pdspec.a{left:clamp(6px,1.8vw,26px);top:13%;width:clamp(96px,10vw,142px);transform:rotate(-3deg);}
+    .paddeco .pdspec.a .specill{width:clamp(78px,8vw,114px);height:clamp(78px,8vw,114px);}
+    .paddeco .pdspec.b{right:clamp(6px,1.8vw,26px);top:12%;width:clamp(92px,9.6vw,136px);transform:rotate(3deg);}
+    .paddeco .pdspec.b .specill{width:clamp(74px,7.6vw,108px);height:clamp(74px,7.6vw,108px);}
+    .paddeco .pdspec.c{left:clamp(8px,2vw,30px);bottom:12%;width:clamp(108px,11.5vw,156px);transform:rotate(-2deg);}
+    .paddeco .pdspec.c .specill{width:clamp(96px,10vw,142px);height:clamp(58px,6.2vw,90px);}
+    .paddeco .pdspec.d{right:clamp(8px,2vw,30px);bottom:12%;width:clamp(104px,11vw,152px);transform:rotate(2deg);}
+    .paddeco .pdspec.d .specill{width:clamp(88px,9.2vw,132px);height:clamp(66px,7vw,100px);}
+    .paddeco .pdspec.b .specno,.paddeco .pdspec.d .specno{color:var(--green-deep);}
+    .paddeco .pdnote{position:absolute;font-size:12.5px;color:var(--ink-soft);opacity:.46;
       font-family:var(--hand-en);letter-spacing:1px;}
-    .paddeco .pdnote.l{left:clamp(10px,3vw,40px);bottom:22%;transform:rotate(-4deg);}
-    .paddeco .pdnote.r{right:clamp(10px,3vw,40px);top:46%;transform:rotate(4deg);}
-    .paddeco .pdframe{position:absolute;width:clamp(70px,8vw,110px);height:clamp(70px,8vw,110px);
-      border:1.5px solid #7ba08344;border-radius:50%;}
-    .paddeco .pdframe.l{left:clamp(18px,4vw,58px);top:62%;}
-    .paddeco .pdframe.r{right:clamp(18px,4vw,58px);top:30%;border-color:#e67a3844;}
+    .paddeco .pdnote.l{left:clamp(12px,3vw,44px);top:47%;transform:rotate(-4deg);}
+    .paddeco .pdnote.r{right:clamp(12px,3vw,44px);bottom:30%;transform:rotate(4deg);}
     /* 首页装饰在宽屏放大并补齐左右两侧 */
-    .homebg .bgill.a{width:150px;height:230px;left:2%;top:20%;opacity:.12;}
-    .homebg .bgill.b{width:150px;height:150px;right:3%;bottom:16%;opacity:.12;}
-    .homebg .bgill.c{width:120px;height:120px;right:9%;top:20%;opacity:.1;}
-    .homebg .bgill.d{display:block;width:110px;height:110px;left:6%;bottom:14%;color:var(--orange);opacity:.1;transform:rotate(-10deg);}
-    .homebg .bgill.e{display:block;width:96px;height:150px;right:2%;top:44%;opacity:.09;transform:rotate(8deg);}
+    .homebg .bgfig.f1{left:3%;top:15%;width:150px;}
+    .homebg .bgfig.f1 .fgill{width:120px;height:120px;}
+    .homebg .bgfig.f2{right:3%;top:17%;width:136px;}
+    .homebg .bgfig.f2 .fgill{width:108px;height:108px;}
+    .homebg .bgfig.f3{right:4%;bottom:14%;width:160px;}
+    .homebg .bgfig.f3 .fgill{width:140px;height:94px;}
+    .homebg .bgfig.f4{left:4%;bottom:15%;width:146px;}
+    .homebg .bgfig.f4 .fgill{width:126px;height:96px;}
+    .homebg .bgfig .fgno{font-size:11.5px;opacity:.5;}
+    .homebg .bgfig .fgname{font-size:15px;opacity:.46;}
+    .homebg .bgfig .fgdesc{font-size:12.5px;opacity:.5;}
+    .homebg .bgscribble.s1{font-size:18px;right:5%;top:11%;}
+    .homebg .bgscribble.s2{font-size:14px;left:5%;bottom:10%;}
+    /* 平板已有两侧 paddeco 细胞图鉴，隐藏背景层图鉴避免重复 */
+    .homebg .bgfig,.homebg .bgscribble{display:none;}
     .homebg .wash{width:460px;height:460px;right:-150px;top:-150px;}
     .homebg .wash2{width:360px;height:360px;left:-120px;bottom:-110px;}
     .daycard{padding:18px 22px 14px;}
@@ -536,7 +553,7 @@
 
   /* 手机端首页收紧：统计卡 + 两个主按钮都留在首屏 */
   @media (max-width:759px){
-    .hhero{margin-top:26px;}
+    .hhero{margin-top:4px;}
     .hhero h1{font-size:32px;margin:6px 0 8px;}
     .quotecard{margin:14px 0 0;padding:13px 17px 11px;min-height:0;}
     .quotecard .q{font-size:16.5px;}
@@ -556,7 +573,7 @@
 
   /* 平板首页：稍收紧，两个主按钮完整落在首屏 */
   @media (min-width:760px){
-    .hhero{margin-top:44px;}
+    .hhero{margin-top:8px;}
     .quotecard{margin-top:20px;}
     .bigbtns{margin-top:18px;}
     .hfoot{padding-top:12px;}
@@ -591,13 +608,8 @@
     .wordcard .en.m{font-size:26px;}
     .wordcard .en.l{font-size:20px;}
     .wordcard .ph{font-size:15.5px;}
-    .wordcard.compact .en{font-size:28px;}
-    .wordcard.compact .en.m{font-size:22px;}
-    .wordcard.compact .en.l{font-size:18px;}
-    .wordcard.compact .ph{font-size:13px;}
     .opt{font-size:18.5px;font-weight:600;}
     .opt::before{font-size:16px;}
-    .quizslot>.opt{font-size:17px;}
     .defbox .zh{font-size:26px;}
     .defbox .extra{font-size:13.5px;line-height:1.6;}
     .defbox .rst,.defbox .tip{font-size:13.5px;}
@@ -608,13 +620,25 @@
     .footbar .rvflag{font-size:13px;}
     .judge{font-size:20.5px;}
     .judge small{font-size:12px;}
-    .hhero h1{font-size:33px;}
-    .quotecard .q{font-size:17px;}
-    .bigbtn .t1{font-size:18px;}
-    .bigbtn .t2{font-size:12px;}
-    .dn b{font-size:20px;}
-    .dn span{font-size:10.5px;}
-    .dhl,.dhr{font-size:11px;}
+    .hhero{margin-top:2px;}
+    .hhero h1{font-size:36px;}
+    .quotecard{margin-top:11px;padding:13px 16px 11px;}
+    .bigbtns{margin-top:11px;gap:8px;}
+    .bigbtn{padding:12px 15px;}
+    .hkick{font-size:16px;}
+    .hhero .cur{font-size:14px;}
+    .htag{font-size:15px;}
+    .pickbtn{font-size:14px;padding:9px 15px;}
+    .quotecard .q{font-size:19.5px;}
+    .quotecard .sub{font-size:14.5px;}
+    .quotecard .by{font-size:14.5px;}
+    .quotecard .bywho{font-size:12.5px;}
+    .bigbtn .t1{font-size:20px;}
+    .bigbtn .t2{font-size:13px;}
+    .dhl,.dhr{font-size:12.5px;}
+    .dn b{font-size:23px;}
+    .dn span{font-size:11.5px;}
+    .wlegend{font-size:11.5px;}
     .chip,.pickernote,.bookopt .ba2{font-size:13px;}
     .bookopt .bn2{font-size:18px;}
     .chap .cn .t{font-size:16px;}
@@ -631,10 +655,8 @@
     .wordcard .en.m{font-size:35px;}
     .wordcard .en.l{font-size:27px;}
     .wordcard .ph{font-size:17px;}
-    .wordcard.compact .en{font-size:29px;}
     .opt{font-size:19px;font-weight:600;}
     .opt::before{font-size:17px;}
-    .quizslot>.opt{font-size:18px;}
     .defbox .zh{font-size:28px;}
     .defbox .extra{font-size:14.5px;line-height:1.62;}
     .defbox .rst,.defbox .tip{font-size:14.5px;}
@@ -643,30 +665,76 @@
     .btn{font-size:18px;}
     .judge{font-size:22px;}
     .judge small{font-size:12.5px;}
-    .hhero h1{font-size:38px;}
-    .quotecard .q{font-size:20px;}
-    .bigbtn .t1{font-size:18px;}
-    .bigbtn .t2{font-size:12px;}
-    .dn b{font-size:26px;}
-    .dn span{font-size:11.5px;}
+    .hhero h1{font-size:50px;}
+    .hkick{font-size:18px;}
+    .hhero .cur{font-size:16px;}
+    .htag{font-size:16px;}
+    .pickbtn{font-size:15px;padding:10px 17px;}
+    .quotecard .q{font-size:23px;}
+    .quotecard .sub{font-size:16px;}
+    .quotecard .by{font-size:16px;}
+    .quotecard .bywho{font-size:14px;}
+    .bigbtn .t1{font-size:22px;}
+    .bigbtn .t2{font-size:14px;}
+    .dhl,.dhr{font-size:14px;}
+    .dn b{font-size:30px;}
+    .dn span{font-size:13px;}
+    .wlegend{font-size:12.5px;}
     .chip,.pickernote,.bookopt .ba2{font-size:13.5px;}
     .bookopt .bn2{font-size:19px;}
     .chap .cn .t{font-size:17px;}
     .chap .cn .s{font-size:13.5px;}
   }
+  /* 矮屏手机（如 iPhone SE 667 高）：隐藏次要柱状图，保证两个主按钮首屏可见 */
+  @media (max-width:759px) and (max-height:720px){
+    .hhero{margin-top:2px;}
+    .hhero h1{font-size:31px;margin:4px 0 6px;}
+    .hhero-acts .pickbtn{font-size:12.5px;padding:7px 11px;}
+    .quotecard{margin-top:9px;padding:11px 15px 10px;}
+    .quotecard .q{font-size:17px;line-height:1.4;}
+    .quotecard .sub{font-size:13px;margin-top:4px;}
+    .quotecard .by{font-size:13px;margin-top:4px;}
+    .quotecard .bywho{font-size:11.5px;margin-top:2px;}
+    .daycard{margin-top:8px;padding:9px 13px 7px;}
+    .dnums{margin-top:6px;}
+    .dn b{font-size:20px;}
+    .dn span{font-size:10.5px;}
+    .daycard .week,.daycard .wlegend{display:none;}
+    .bigbtns{margin-top:9px;gap:7px;}
+    .bigbtn{padding:10px 14px;}
+    .bigbtn .t1{font-size:18px;}
+    .bigbtn .t2{font-size:12px;}
+    .hfoot{padding-top:6px;}
+  }
 </style>
 </head>
 <body>
 <div class="paddeco" aria-hidden="true">
-  <span class="pdline l"></span><span class="pdline r"></span>
-  <span class="pdframe l"></span><span class="pdframe r"></span>
-  <span class="pdill a"><svg viewBox="0 0 40 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4 C 30 16,10 22,26 34 C 10 46,30 52,14 66"/><path d="M26 4 C 10 16,30 22,14 34 C 30 46,10 52,26 66"/><path d="M15 10 H25"/><path d="M12 20 H28"/><path d="M12 32 H28"/><path d="M12 44 H28"/><path d="M15 54 H25"/></svg></span>
-  <span class="pdill b"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8 C 36 12,36 20,30 24 C 24 20,24 12,30 8 Z"/><path d="M27 22 L 16 33"/><path d="M14 31 L 19 36"/><path d="M11 40 L 33 40"/><path d="M22 17 L 18 21"/></svg></span>
-  <span class="pdill c"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6 H29 M21 6 V20 L12 40 a3 3 0 0 0 3 4 H33 a3 3 0 0 0 3 -4 L27 20 V6"/><path d="M16 32 H32" stroke-width="2.4"/></svg></span>
-  <span class="pdtag l">CELL · BIOCHEM · GENETICS</span>
-  <span class="pdtag r">STUDY NOTES / FIELD BOOK</span>
+  <div class="pdspec a">
+    <span class="specno">FIG.01</span>
+    <span class="specill"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 4 C46 4 56 16 56 30 C56 44 45 56 30 56 C15 56 4 45 4 30 C4 16 14 4 30 4 Z"/><circle cx="31" cy="29" r="10"/><circle cx="32" cy="30" r="3.4" fill="currentColor" stroke="none"/><ellipse cx="17" cy="19" rx="5" ry="2.8" transform="rotate(-32 17 19)"/><ellipse cx="44" cy="42" rx="5" ry="2.8" transform="rotate(28 44 42)"/><circle cx="20" cy="41" r="2"/><circle cx="45" cy="18" r="1.8"/></svg></span>
+    <span class="specname">细胞</span>
+    <span class="specdesc">生命的基本单位</span>
+  </div>
+  <div class="pdspec b">
+    <span class="specno">FIG.02</span>
+    <span class="specill"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="18" opacity=".4"/><circle cx="28" cy="28" r="7" fill="currentColor" stroke="none"/><circle cx="30" cy="6" r="1.7" fill="currentColor" stroke="none"/><circle cx="30" cy="54" r="1.7" fill="currentColor" stroke="none"/><circle cx="6" cy="30" r="1.7" fill="currentColor" stroke="none"/><circle cx="54" cy="30" r="1.7" fill="currentColor" stroke="none"/></svg></span>
+    <span class="specname">细胞核</span>
+    <span class="specdesc">遗传信息库</span>
+  </div>
+  <div class="pdspec c">
+    <span class="specno">FIG.03</span>
+    <span class="specill"><svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="30" cy="20" rx="26" ry="15"/><path d="M13 13 C20 20 17 27 12 28"/><path d="M23 10 C30 20 27 29 22 31"/><path d="M33 9 C40 20 37 30 32 32"/><path d="M43 11 C49 19 46 27 42 29"/></svg></span>
+    <span class="specname">线粒体</span>
+    <span class="specdesc">细胞的能量工厂</span>
+  </div>
+  <div class="pdspec d">
+    <span class="specno">FIG.04</span>
+    <span class="specill"><svg viewBox="0 0 60 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 11 Q30 4 49 11"/><path d="M13 20 Q30 13 47 20"/><path d="M15 29 Q30 22 45 29"/><path d="M18 38 Q30 32 42 38"/><circle cx="21" cy="44" r="2.2"/><circle cx="40" cy="45" r="2.6"/></svg></span>
+    <span class="specname">高尔基体</span>
+    <span class="specdesc">蛋白质加工站</span>
+  </div>
   <span class="pdnote l">✎ 每天记一点点</span>
-  <span class="pdnote r">keep going ↗</span>
 </div>
 <div id="app"></div>
 <script>
@@ -680,7 +748,13 @@ const ILL = {
   chloro:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="24" cy="24" rx="20" ry="12"/><path d="M15 19 v10 M21 17 v14 M27 17 v14 M33 19 v10"/></svg>`,
   flask:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6 H29 M21 6 V20 L12 40 a3 3 0 0 0 3 4 H33 a3 3 0 0 0 3 -4 L27 20 V6"/><path d="M16 32 H32" stroke-width="2.4"/></svg>`,
   arrow:`<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 C 20 2,36 6,52 26"/><path d="M44 24 L54 28 L46 34"/></svg>`,
-  circle:`<svg viewBox="0 0 70 50" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 30 C 6 14,28 8,40 14 C 56 22,58 38,46 42 C 30 48,12 44,8 30 Z"/></svg>`
+  circle:`<svg viewBox="0 0 70 50" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 30 C 6 14,28 8,40 14 C 56 22,58 38,46 42 C 30 48,12 44,8 30 Z"/></svg>`,
+  cellSect:`<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 4 C46 4 56 16 56 30 C56 44 45 56 30 56 C15 56 4 45 4 30 C4 16 14 4 30 4 Z"/><circle cx="31" cy="29" r="10"/><circle cx="32" cy="30" r="3.4" fill="currentColor" stroke="none"/><ellipse cx="17" cy="19" rx="5" ry="2.8" transform="rotate(-32 17 19)"/><ellipse cx="44" cy="42" rx="5" ry="2.8" transform="rotate(28 44 42)"/><circle cx="20" cy="41" r="2"/><circle cx="45" cy="18" r="1.8"/></svg>`,
+  mito:`<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="30" cy="20" rx="26" ry="15"/><path d="M13 13 C20 20 17 27 12 28"/><path d="M23 10 C30 20 27 29 22 31"/><path d="M33 9 C40 20 37 30 32 32"/><path d="M43 11 C49 19 46 27 42 29"/></svg>`,
+  nucleus:`<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="18" opacity=".4"/><circle cx="28" cy="28" r="7" fill="currentColor" stroke="none"/><circle cx="30" cy="6" r="1.7" fill="currentColor" stroke="none"/><circle cx="30" cy="54" r="1.7" fill="currentColor" stroke="none"/><circle cx="6" cy="30" r="1.7" fill="currentColor" stroke="none"/><circle cx="54" cy="30" r="1.7" fill="currentColor" stroke="none"/><circle cx="13" cy="13" r="1.5" fill="currentColor" stroke="none"/><circle cx="47" cy="47" r="1.5" fill="currentColor" stroke="none"/></svg>`,
+  er:`<svg viewBox="0 0 60 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 12 C18 6 24 18 34 12 C42 7 48 14 54 11"/><path d="M8 24 C18 18 24 30 34 24 C42 19 48 26 54 23"/><path d="M8 36 C18 30 24 42 34 36 C42 31 48 38 54 35"/><circle cx="20" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="44" cy="24" r="1.6" fill="currentColor" stroke="none"/><circle cx="27" cy="36" r="1.6" fill="currentColor" stroke="none"/></svg>`,
+  golgi:`<svg viewBox="0 0 60 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 11 Q30 4 49 11"/><path d="M13 20 Q30 13 47 20"/><path d="M15 29 Q30 22 45 29"/><path d="M18 38 Q30 32 42 38"/><circle cx="21" cy="44" r="2.2"/><circle cx="40" cy="45" r="2.6"/></svg>`,
+  bilipid:`<svg viewBox="0 0 120 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 12 Q30 6 60 12 T114 12"/><path d="M6 32 Q30 38 60 32 T114 32"/><path d="M14 14 v16 M26 15 v14 M38 15 v14 M50 14 v16 M62 14 v16 M74 15 v14 M86 15 v14 M98 14 v16 M110 15 v14"/><circle cx="14" cy="11" r="2.6" fill="currentColor" stroke="none"/><circle cx="38" cy="14" r="2.6" fill="currentColor" stroke="none"/><circle cx="62" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="86" cy="14" r="2.6" fill="currentColor" stroke="none"/><circle cx="110" cy="13" r="2.6" fill="currentColor" stroke="none"/><circle cx="26" cy="33" r="2.6" fill="currentColor" stroke="none"/><circle cx="50" cy="32" r="2.6" fill="currentColor" stroke="none"/><circle cx="74" cy="33" r="2.6" fill="currentColor" stroke="none"/><circle cx="98" cy="32" r="2.6" fill="currentColor" stroke="none"/></svg>`
 };
 function ill(name, cls, w, h, color){
   return `<span class="ill ${cls||''}" style="width:${w||40}px;height:${h||40}px;${color?`color:${color};`:''}">${ILL[name]||''}</span>`;
@@ -1379,6 +1453,7 @@ function loadState(){
     s.cellVer = CELL_LIB_VER;
   }
   if(!s.daily || typeof s.daily!=="object") s.daily={};
+  if(!s.quoteSeen || typeof s.quoteSeen!=="object") s.quoteSeen={};
   if(s.curBook!=="cell" && s.curBook!=="bio") s.curBook="cell";
   return s;
 }
@@ -1844,20 +1919,101 @@ function optionsFor(term){
   return sess.opts[term._id];
 }
 
-/* 励志短句：每次进首页随机换一条，且不与上一条重复 */
+/* 励志短句：47 条现代名人（科技圈为主），按天记录，30 天内不重复 */
 const QUOTES = [
-  {q:"Fall seven times, stand up eight.", sub:"七次跌倒，第八次站起来。", by:"日本谚语"},
-  {q:"Energy and persistence conquer all things.", sub:"能量与坚持，可以征服一切。", by:"Benjamin Franklin"},
-  {q:"It always seems impossible until it's done.", sub:"在完成之前，一切看起来都不可能。", by:"Nelson Mandela"},
-  {q:"Success is the sum of small efforts, repeated day in and day out.", sub:"成功，是日复一日微小努力的累加。", by:"Robert Collier"},
-  {q:"不积跬步，无以至千里。", sub:"A journey of a thousand miles begins with a single step.", by:"荀子《劝学》"},
-  {q:"The secret of getting ahead is getting started.", sub:"前进的秘诀，就是先开始。", by:"Mark Twain"},
-  {q:"行百里者半九十。", sub:"越接近终点，越要坚持住。", by:"《战国策》"}
+  {q:"When something is important enough, you do it even if the odds are not in your favor.", sub:"当一件事足够重要，即使胜算渺茫，你也会去做。", by:"Elon Musk"},
+  {q:"Persistence is very important. You should not give up unless you are forced to give up.", sub:"坚持极其重要。除非被迫，否则绝不放弃。", by:"Elon Musk"},
+  {q:"Failure is an option here. If things are not failing, you are not innovating enough.", sub:"在这里，失败是一个选项。如果从没失败，说明你创新得还不够。", by:"Elon Musk"},
+  {q:"I could either watch it happen or be part of it.", sub:"我要么旁观它发生，要么成为其中一员。", by:"Elon Musk"},
+  {q:"The first step is to establish that something is possible; then probability will occur.", sub:"第一步是证明这件事可行，之后概率自会降临。", by:"Elon Musk"},
+  {q:"The best part is no part. The best process is no process.", sub:"最好的零件，是根本没有零件；最好的流程，是根本没有流程。", by:"Elon Musk"},
+  {q:"I think if you're trying to do something new and interesting, you have to be willing to be wrong.", sub:"如果你想做点新颖有趣的事，就得愿意接受自己可能是错的。", by:"Elon Musk"},
+  {q:"Stay hungry, stay foolish.", sub:"求知若饥，虚心若愚。", by:"Steve Jobs"},
+  {q:"The only way to do great work is to love what you do.", sub:"做出伟大工作的唯一方法，是热爱你做的事。", by:"Steve Jobs"},
+  {q:"Your time is limited, so don't waste it living someone else's life.", sub:"你的时间有限，别浪费在重复别人的人生上。", by:"Steve Jobs"},
+  {q:"Innovation distinguishes between a leader and a follower.", sub:"创新，区分了领导者与追随者。", by:"Steve Jobs"},
+  {q:"Simple can be harder than complex.", sub:"简单，有时比复杂更难。", by:"Steve Jobs"},
+  {q:"You can't connect the dots looking forward; you can only connect them looking backwards.", sub:"你无法向前预知那些点如何相连，只能在回望时把它们串起来。", by:"Steve Jobs"},
+  {q:"Great things in business are never done by one person. They're done by a team of people.", sub:"商业上的伟大成就从来不是一个人完成的，而是一个团队完成的。", by:"Steve Jobs"},
+  {q:"It's not an experiment if you know it's going to work.", sub:"如果你知道它一定会成功，那就不叫实验。", by:"Jeff Bezos"},
+  {q:"Your brand is what other people say about you when you're not in the room.", sub:"品牌，是你不在场时别人如何评价你。", by:"Jeff Bezos"},
+  {q:"Day 1 is a mindset. Day 2 is complacency.", sub:"“第一天”是一种心态，“第二天”是安逸自满。", by:"Jeff Bezos"},
+  {q:"Customers are always beautifully, wonderfully dissatisfied.", sub:"顾客永远都会在美好之中仍感到不满足。", by:"Jeff Bezos"},
+  {q:"I knew that I would regret not trying.", sub:"我知道，不试一试我一定会后悔。", by:"Jeff Bezos"},
+  {q:"The biggest risk is not taking any risk.", sub:"最大的风险，就是不去冒险。", by:"Mark Zuckerberg"},
+  {q:"Ideas don't come out fully formed. They only become clearer as you work on them.", sub:"想法不会一诞生就完整，只有在做的过程中才逐渐清晰。", by:"Mark Zuckerberg"},
+  {q:"If you're not embarrassed by the first version of your product, you've launched too late.", sub:"若你没为产品的第一版感到脸红，那就是发布得太晚了。", by:"Reid Hoffman"},
+  {q:"An entrepreneur is someone who jumps off a cliff and builds a plane on the way down.", sub:"创业者，就是跳下悬崖、在下坠途中造出飞机的人。", by:"Reid Hoffman"},
+  {q:"Done is better than perfect.", sub:"完成，好过完美。", by:"Sheryl Sandberg"},
+  {q:"If you're offered a seat on a rocket ship, don't ask what seat. Just get on.", sub:"如果有人邀你上火箭，别问坐哪个位置，上去就是。", by:"Sheryl Sandberg"},
+  {q:"You do not rise to the level of your goals. You fall to the level of your systems.", sub:"你不会升至目标的高度，只会跌到系统的水平。", by:"James Clear"},
+  {q:"Every action you take is a vote for the person you wish to become.", sub:"每一次行动，都是为你想成为的那个人投的一票。", by:"James Clear"},
+  {q:"Habits are the compound interest of self-improvement.", sub:"习惯，是自我提升的复利。", by:"James Clear"},
+  {q:"It's fine to celebrate success but it is more important to heed the lessons of failure.", sub:"庆祝成功无可厚非，但从失败中汲取教训更重要。", by:"Bill Gates"},
+  {q:"The world won't care about your self-esteem. The world will expect you to accomplish something before you feel good about yourself.", sub:"世界不会在意你的自尊，它只期待你先拿出成果。", by:"Bill Gates"},
+  {q:"The most contrarian thing of all is not to oppose the crowd but to think for yourself.", sub:"最反主流的，不是反对人群，而是独立思考。", by:"Peter Thiel"},
+  {q:"The best way to predict the future is to invent it.", sub:"预测未来最好的方式，就是把它创造出来。", by:"Alan Kay"},
+  {q:"The most damaging phrase in the language is 'It's always been done that way.'", sub:"语言中最具破坏力的一句话，是“一直都是这么做的”。", by:"Grace Hopper"},
+  {q:"Play iterated games. All the returns in life come from compound interest.", sub:"玩长期重复的游戏。人生所有的回报都来自复利。", by:"Naval Ravikant"},
+  {q:"Focus on being productive instead of busy.", sub:"专注于高效，而不是瞎忙。", by:"Tim Ferriss"},
+  {q:"The way to get started is to quit talking and begin doing.", sub:"开始的秘诀，是停止空谈、动手去做。", by:"Walt Disney"},
+  {q:"If someone offers you an amazing opportunity and you're not sure you can do it, say yes — then learn how to do it later.", sub:"若有绝好的机会但你不确定能不能做，先答应，再学着去做。", by:"Richard Branson"},
+  {q:"Somewhere, something incredible is waiting to be known.", sub:"在某个地方，有某种不可思议的事物正等待被发现。", by:"Carl Sagan"},
+  {q:"The universe is under no obligation to make sense to you.", sub:"宇宙没有义务让你觉得它说得通。", by:"Neil deGrasse Tyson"},
+  {q:"The first principle is that you must not fool yourself — and you are the easiest person to fool.", sub:"首要原则是你不能骗自己——而你恰恰是最容易被自己骗的人。", by:"Richard Feynman"},
+  {q:"The biggest adventure you can take is to live the life of your dreams.", sub:"你能经历的最大冒险，就是过上梦想中的生活。", by:"Oprah Winfrey"},
+  {q:"It's not what we do once in a while that shapes our lives, but what we do consistently.", sub:"塑造我们人生的，不是偶尔做的事，而是持续在做的事。", by:"Tony Robbins"},
+  {q:"Small daily improvements over time lead to stunning results.", sub:"每天微小的进步，日积月累会带来惊人的结果。", by:"Robin Sharma"},
+  {q:"The key is not to prioritize what's on your schedule, but to schedule your priorities.", sub:"关键不是给日程排优先级，而是给优先级排日程。", by:"Stephen Covey"},
+  {q:"今天很残酷，明天更残酷，后天很美好，但绝大多数人死在明天晚上。", sub:"Today is cruel, tomorrow is crueler, and the day after is beautiful — but most people die on the eve of tomorrow.", by:"马云"},
+  {q:"平常心做非常事。", sub:"Do extraordinary things with an ordinary mind.", by:"张一鸣"},
+  {q:"以客户为中心，以奋斗者为本。", sub:"Customer-centric, and driven by those who strive.", by:"任正非"}
 ];
+/* 作者名片：英文名 → 中文译名 + 一句话身份 */
+const AUTHOR = {
+  "Elon Musk":{cn:"埃隆·马斯克", who:"特斯拉、SpaceX 创始人"},
+  "Steve Jobs":{cn:"史蒂夫·乔布斯", who:"苹果公司联合创始人"},
+  "Jeff Bezos":{cn:"杰夫·贝索斯", who:"亚马逊创始人"},
+  "Mark Zuckerberg":{cn:"马克·扎克伯格", who:"Meta（Facebook）创始人"},
+  "Reid Hoffman":{cn:"里德·霍夫曼", who:"LinkedIn 创始人、硅谷投资人"},
+  "Sheryl Sandberg":{cn:"谢丽尔·桑德伯格", who:"Meta 首席运营官"},
+  "James Clear":{cn:"詹姆斯·克利尔", who:"《原子习惯》作者"},
+  "Bill Gates":{cn:"比尔·盖茨", who:"微软联合创始人"},
+  "Peter Thiel":{cn:"彼得·蒂尔", who:"PayPal 联合创始人、《从0到1》作者"},
+  "Alan Kay":{cn:"艾伦·凯", who:"计算机科学家、图形界面先驱"},
+  "Grace Hopper":{cn:"格蕾丝·霍珀", who:"计算机先驱、COBOL 之母"},
+  "Naval Ravikant":{cn:"纳瓦尔·拉维坎特", who:"AngelList 创始人、投资人"},
+  "Tim Ferriss":{cn:"蒂姆·费里斯", who:"《每周工作4小时》作者"},
+  "Walt Disney":{cn:"沃尔特·迪士尼", who:"迪士尼公司创始人"},
+  "Richard Branson":{cn:"理查德·布兰森", who:"维珍集团创始人"},
+  "Carl Sagan":{cn:"卡尔·萨根", who:"天文学家、科普名家"},
+  "Neil deGrasse Tyson":{cn:"尼尔·德格拉斯·泰森", who:"天体物理学家、科普主持人"},
+  "Richard Feynman":{cn:"理查德·费曼", who:"物理学家、诺贝尔奖得主"},
+  "Oprah Winfrey":{cn:"奥普拉·温弗瑞", who:"美国脱口秀主持人、传媒大亨"},
+  "Tony Robbins":{cn:"托尼·罗宾斯", who:"励志演说家、人生教练"},
+  "Robin Sharma":{cn:"罗宾·夏玛", who:"《凌晨5点俱乐部》作者"},
+  "Stephen Covey":{cn:"史蒂芬·柯维", who:"《高效能人士的七个习惯》作者"},
+  "马云":{cn:"", who:"阿里巴巴创始人"},
+  "张一鸣":{cn:"", who:"字节跳动创始人"},
+  "任正非":{cn:"", who:"华为创始人"}
+};
+/* 每条名言记住上次展示的“天序号”；30 天内不重复，刷新/重开都记得 */
 function pickQuote(){
-  const pool=[];
-  for(let i=0;i<QUOTES.length;i++) if(i!==state.lastQuote) pool.push(i);
-  const i = pool.length ? pool[Math.floor(Math.random()*pool.length)] : 0;
+  if(!state.quoteSeen || typeof state.quoteSeen!=="object") state.quoteSeen={};
+  const seen=state.quoteSeen, td=today();
+  let pool=[];
+  for(let i=0;i<QUOTES.length;i++){
+    const last=seen[i];
+    if(last===undefined || !Number.isFinite(last) || (td-last)>=30) pool.push(i);
+  }
+  // 极端兜底：全都在 30 天内用过，就挑最久没露面的几条（尽量拉开距离）
+  if(!pool.length){
+    const sorted=QUOTES.map((_,i)=>({i,last:(Number.isFinite(seen[i])?seen[i]:td-30)}))
+                       .sort((a,b)=>a.last-b.last);
+    pool=sorted.slice(0,Math.max(1,Math.ceil(sorted.length/3))).map(x=>x.i);
+  }
+  const i=pool[Math.floor(Math.random()*pool.length)];
+  seen[i]=td;
   state.lastQuote=i; saveState();
   return QUOTES[i];
 }
@@ -1926,25 +2082,24 @@ function renderHome(){
   const due = dueIds(bid).length;
   const q = pickQuote();
   app.innerHTML = `
-    <div class="homebg">
+    <div class="homebg" aria-hidden="true">
       <span class="wash"></span><span class="wash2"></span><span class="bggrid"></span>
-      <span class="bgill a">${ILL.dna}</span>
-      <span class="bgill b">${ILL.chloro}</span>
-      <span class="bgill c">${ILL.microscope}</span>
-      <span class="bgill d">${ILL.petri}</span>
-      <span class="bgill e">${ILL.leaf}</span>
+      <span class="bgfig f1"><span class="fgill">${ILL.cellSect}</span><span class="fgno">FIG.01</span><span class="fgname">细胞</span><span class="fgdesc">生命的基本单位</span></span>
+      <span class="bgfig f2"><span class="fgill">${ILL.nucleus}</span><span class="fgno">FIG.02</span><span class="fgname">细胞核</span><span class="fgdesc">遗传信息库</span></span>
+      <span class="bgfig f3"><span class="fgill">${ILL.mito}</span><span class="fgno">FIG.03</span><span class="fgname">线粒体</span><span class="fgdesc">细胞的能量工厂</span></span>
+      <span class="bgfig f4"><span class="fgill">${ILL.golgi}</span><span class="fgno">FIG.04</span><span class="fgname">高尔基体</span><span class="fgdesc">蛋白质加工站</span></span>
+      <span class="bgscribble s1">Every cell is a tiny universe.</span>
+      <span class="bgscribble s2">— 从细胞开始，认识生命 —</span>
     </div>
     <div class="homewrap">
-      <div class="hometop">
-        <span class="htag">DAILY · 每日一词</span>
-        <div style="display:flex;gap:8px">
-          <button class="pickbtn" data-act="wordlist" data-bid="${bid}">词表</button>
-          <button class="pickbtn" data-act="pick-book">选词书</button>
-        </div>
-      </div>
-
       <div class="hhero">
-        <div class="hkick">BIOLOGY WORDS</div>
+        <div class="hhero-top">
+          <span class="hkick">DAILY · 每日一词</span>
+          <div class="hhero-acts">
+            <button class="pickbtn" data-act="wordlist" data-bid="${bid}">词表</button>
+            <button class="pickbtn" data-act="pick-book">选词书</button>
+          </div>
+        </div>
         <h1>今天也要<br><em>记住一点点</em></h1>
         <div class="cur"><i style="background:${b.accent}"></i> 当前词书 · ${b.title}　·　${b._terms.length} 词</div>
       </div>
@@ -1955,9 +2110,8 @@ function renderHome(){
         <div class="q">${esc(q.q)}</div>
         <div class="sub">${esc(q.sub)}</div>
         <div class="by">— ${esc(q.by)}</div>
+        <div class="bywho">${(()=>{const a=AUTHOR[q.by]||{};return (a.cn?esc(a.cn)+' · ':'')+esc(a.who||'');})()}</div>
       </div>
-
-      ${dayCardHtml(bid)}
 
       <div class="bigbtns">
         <button class="bigbtn primary" data-act="new" data-bid="${bid}">
@@ -1971,6 +2125,8 @@ function renderHome(){
           <span class="ar">›</span>
         </button>
       </div>
+
+      ${dayCardHtml(bid)}
 
       <div class="hfoot plain">进度自动保存在本机 · 换词书不会丢</div>
     </div>`;
