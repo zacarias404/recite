@@ -1713,6 +1713,19 @@ function advanceStudy(){
 /* ---------- 复习会话：循环队列 ---------- */
 /* queue = [{id, ph}]，ph: judge(只给单词+会/不会) | quiz(记错词强化选择题) */
 function startReview(bid){
+  // 断点恢复：上次复习中途退出（尤其「不会」的词进了强化队列）要原样接着背
+  const r = state[bid].reviewRound;
+  if(r && !r.done && r.queue && r.queue.length){
+    sess = {
+      bid, mode:"review",
+      queue: cp(r.queue), ans: r.ans?cp(r.ans):null,
+      opts: cp(r.opts||{}), cards: cp(r.cards||{}), cardsOrder: cp(r.cardsOrder||[]),
+      recheck: r.recheck?cp(r.recheck):null,
+      total: r.total||0, passed: r.passed||0, loops: r.loops||0,
+      overdue: (r.overdue!==undefined?r.overdue:overdueCount(bid))
+    };
+    renderReview(); return;
+  }
   const ids = dueIds(bid);
   if(!ids.length){ return renderEmptyReview(bid); }
   sess = {
@@ -1721,7 +1734,26 @@ function startReview(bid){
     ans:null, opts:{}, cards:{}, cardsOrder:[], recheck:null,
     total:ids.length, passed:0, loops:0, overdue:overdueCount(bid)
   };
+  saveReview();
   renderReview();
+}
+/* 复习断点落盘：队列会随「不会→选择题→判断」动态增删，整段存下才不丢 */
+function saveReview(){
+  if(!sess || sess.mode!=="review") return;
+  state[sess.bid].reviewRound = {
+    done:false,
+    queue:cp(sess.queue), ans:sess.ans?cp(sess.ans):null,
+    opts:cp(sess.opts||{}), cards:cp(sess.cards||{}), cardsOrder:cp(sess.cardsOrder||[]),
+    recheck:sess.recheck?cp(sess.recheck):null,
+    total:sess.total||0, passed:sess.passed||0, loops:sess.loops||0,
+    overdue:sess.overdue
+  };
+  saveState();
+}
+function finishReview(){
+  if(!sess || sess.mode!=="review") return;
+  state[sess.bid].reviewRound = { done:true, queue:[] };
+  saveState();
 }
 function reviewTerm(){ return DATA[sess.bid]._terms.find(t=>t._id===sess.queue[0].id); }
 
@@ -1737,7 +1769,8 @@ function snapSess(){
     passed:sess.passed, loops:sess.loops, total:sess.total, overdue:sess.overdue,
     loop:cp(sess.loop||[]), loopRound:sess.loopRound||0,
     reinforce:cp(sess.reinforce||{}), reinforced:sess.reinforced||0,
-    newRound:cp(state[sess.bid].newRound)
+    newRound:cp(state[sess.bid].newRound),
+    reviewRound:cp(state[sess.bid].reviewRound)
   };
 }
 function recordCard(id, c){
@@ -1801,6 +1834,7 @@ function doRecheck(miss){
   if(restore.reinforce!==undefined) sess.reinforce=cp(restore.reinforce);
   if(restore.reinforced!==undefined) sess.reinforced=restore.reinforced;
   state[bid].newRound=restore.newRound;
+  if(restore.reviewRound!==undefined) state[bid].reviewRound=restore.reviewRound;
   if(miss){
     if(sess.mode==="review"){
       reviewMissReset(bid,id);
@@ -1819,8 +1853,8 @@ function doRecheck(miss){
     else replayCard(bid,id,card);
   }
   sess.recheck=null;
-  saveState(); savePos();
-  (sess.mode==="review" ? renderReview() : renderStudy());
+  if(sess.mode==="review"){ saveReview(); renderReview(); }
+  else { saveState(); savePos(); renderStudy(); }
 }
 
 /* ============ 「上一页」改判卡片：显示词义 + 保持/改判两个按钮 ============ */
@@ -1902,7 +1936,8 @@ function reviewAdvance(){
   }
   if(sess.cards[item.id]) sess.cards[item.id].afterP = cp(state[bid].p[item.id]);
   sess.ans = null;
-  saveState();          // 复习会话不走 savePos，日志需要单独落盘
+  // 队列为空=本轮复习完成，清掉断点；否则整段存盘（含「不会」词的强化队列）
+  if(!sess.queue.length) finishReview(); else saveReview();
   renderReview();
 }
 
@@ -2610,6 +2645,7 @@ app.addEventListener("click", e=>{
   if(act==="home"){
     if(sess && sess.recheck) doRecheck(false);   // 离开前自动保持原判，不丢进度
     else if(sess && sess.mode==="study") savePos();
+    else if(sess && sess.mode==="review") saveReview();
     renderHome(); return;
   }
   if(act==="undo"){ openRecheck(); return; }
@@ -2684,7 +2720,7 @@ app.addEventListener("click", e=>{
   if(act==="judge"){
     if(!sess || sess.mode!=="review" || sess.ans) return;
     sess.ans = { ph:"judge", know: el.dataset.v==="1" };
-    renderReview(); return;
+    saveReview(); renderReview(); return;
   }
   /* —— 复习：记错词的强化选择题 —— */
   if(act==="quiz-choose"){
@@ -2692,14 +2728,14 @@ app.addEventListener("click", e=>{
     const term=reviewTerm();
     const correct = (el.dataset.m===term.m);
     sess.ans = { ph:"quiz", correct, choice:+el.dataset.i };
-    renderReview(); return;
+    saveReview(); renderReview(); return;
   }
   /* 「记错了」只在当前卡片上改判，不动队列、不翻页；只有「下一张」推进 */
   if(act==="rv-mark-miss" || act==="rv-wrong"){
     if(!sess || sess.mode!=="review" || !sess.ans || sess.ans.miss) return;
     if(sess.ans.ph==="judge" && sess.ans.know===false) return; // 「不会」已是记错，不再给这个按钮
     sess.ans.miss = true;
-    renderReview(); return;
+    saveReview(); renderReview(); return;
   }
   if(act==="rv-next"){ reviewAdvance(); return; }
 
@@ -2739,7 +2775,11 @@ app.addEventListener("click", e=>{
 });
 
 /* 直接关页面 / 切后台也存一次，避免只在点击按钮时才落盘 */
-function persistNow(){ if(sess && sess.mode==="study" && !sess.recheck) savePos(); }
+function persistNow(){
+  if(!sess || sess.recheck) return;
+  if(sess.mode==="study") savePos();
+  else if(sess.mode==="review") saveReview();
+}
 if(window.addEventListener){
   window.addEventListener("pagehide", persistNow);
   window.addEventListener("beforeunload", persistNow);
