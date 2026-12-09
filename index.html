@@ -746,6 +746,53 @@
 @media(min-width:760px){.browse-intro,.browse-settings,.browse-resume,.browse-actions{max-width:640px;margin-left:auto;margin-right:auto}.browse-intro{padding:24px 26px}.browse-settings{padding:20px 24px}.browse-card{width:calc(100% - 60px)}.browse-inner{height:min(58vh,500px);min-height:350px}.browse-face{padding:34px 40px}.browse-face.back{padding:34px 40px}.browse-note{font-size:16px}.browse-instruction{font-size:13px;padding-top:11px}.browse-foot .btn,.browse-foot .btn.sec{height:58px;font-size:16px}}
 @media(max-height:700px){.browse-inner{height:320px;min-height:280px}.browse-face,.browse-face.back{padding:18px;gap:8px}.browse-tap{margin-top:5px}.browse-foot .btn,.browse-foot .btn.sec{height:48px}}
 
+
+/* 随手翻翻：单面信息卡 + 左右滑动切换 */
+.browse-card{display:block;position:relative;width:calc(100% - 36px);max-width:620px;margin:14px auto 12px;padding:0;
+  border:0;background:transparent;color:var(--ink);text-align:left;cursor:grab;perspective:none;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.browse-card:active{cursor:grabbing}
+.browse-sheet{position:relative;display:flex;flex-direction:column;gap:13px;min-height:min(54vh,450px);
+  max-height:min(62vh,540px);overflow-y:auto;padding:24px 22px 20px;border:2px solid var(--line);
+  background:linear-gradient(145deg,#fffefb,#f5f9f1);border-radius:255px 14px 225px 16px/16px 225px 14px 255px;
+  box-shadow:0 2px 0 #00000004,0 12px 28px #3c5a3c12}
+.browse-sheet-top{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding-top:5px}
+.browse-sheet-top .tape{top:-2px;left:22px}
+.browse-term{display:block;width:100%;font-size:clamp(29px,7vw,44px);font-weight:900;line-height:1.2;
+  letter-spacing:-.5px;overflow-wrap:anywhere;text-align:center;color:var(--ink)}
+.browse-term.medium{font-size:clamp(23px,5.5vw,34px)}
+.browse-term.long{font-size:clamp(18px,4.3vw,27px);line-height:1.34}
+.browse-pron{font-family:var(--hand-en);font-size:15px;color:var(--ink-soft)}
+.browse-divider{height:1px;width:100%;border-top:1.5px dashed var(--line);margin:1px 0}
+.browse-answer{display:flex;flex-direction:column;gap:6px}
+.browse-meaning-label{font-family:var(--hand-en);font-size:11px;letter-spacing:1.8px;color:var(--orange);font-weight:800}
+.browse-meaning{font-size:clamp(21px,5.2vw,28px);line-height:1.45;font-weight:900;overflow-wrap:anywhere;color:var(--green-deep)}
+.browse-note{display:flex;flex-direction:column;gap:5px;font-size:14px;line-height:1.8;color:#4e5b4d}
+.browse-note b{font-size:11px;letter-spacing:1.1px;color:var(--orange)}
+.browse-chapter{display:block;margin-top:auto;padding-top:8px;border-top:1px solid #e7ede3;font-size:11px;color:var(--ink-soft);line-height:1.5}
+.browse-motion-next .browse-sheet{animation:browse-enter-next .27s cubic-bezier(.2,.75,.25,1) both}
+.browse-motion-prev .browse-sheet{animation:browse-enter-prev .27s cubic-bezier(.2,.75,.25,1) both}
+@keyframes browse-enter-next{from{opacity:.2;transform:translateX(42px) rotate(1deg)}to{opacity:1;transform:translateX(0) rotate(0)}}
+@keyframes browse-enter-prev{from{opacity:.2;transform:translateX(-42px) rotate(-1deg)}to{opacity:1;transform:translateX(0) rotate(0)}}
+.browse-instruction{padding:7px 18px 0}
+.browse-foot{justify-content:space-between;padding-left:18px;padding-right:18px}
+.browse-foot .btn,.browse-foot .btn.sec{flex:1 1 0;min-width:0;margin:0;padding:0 10px;height:52px;font-size:15px}
+.browse-foot .btn.sec{background:var(--card);border:2px solid var(--line);color:var(--ink)}
+.browse-foot .btn.primary{background:var(--green);color:#fff;border:0}
+@media(min-width:760px){
+  .browse-card{width:calc(100% - 60px)}
+  .browse-sheet{min-height:min(54vh,470px);max-height:min(62vh,560px);padding:32px 40px 25px;gap:16px}
+  .browse-note{font-size:16px}
+  .browse-foot .btn,.browse-foot .btn.sec{height:58px;font-size:16px}
+}
+@media(max-height:700px){
+  .browse-sheet{min-height:290px;max-height:calc(100vh - 230px);padding:17px 18px 15px;gap:9px}
+  .browse-foot .btn,.browse-foot .btn.sec{height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+  .browse-motion-next .browse-sheet,.browse-motion-prev .browse-sheet{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -1769,7 +1816,7 @@ function validBrowseRound(bid,r){
 }
 function saveBrowsePos(){
   if(!browseSess||!state[browseSess.bid])return;
-  state[browseSess.bid].browseRound={ids:browseSess.ids.slice(),pos:browseSess.pos,round:browseSess.round||1,loop:!!browseSess.loop,random:!!browseSess.random,flipped:!!browseSess.flipped,done:!!browseSess.done};
+  state[browseSess.bid].browseRound={ids:browseSess.ids.slice(),pos:browseSess.pos,round:browseSess.round||1,loop:!!browseSess.loop,random:!!browseSess.random,done:!!browseSess.done};
   saveState();
 }
 function renderBrowseSetup(bid){
@@ -1777,7 +1824,7 @@ function renderBrowseSetup(bid){
   const b=DATA[bid],prefs=getBrowsePrefs(bid),saved=state[bid].browseRound,canResume=validBrowseRound(bid,saved)&&!saved.done;
   setAccent(bid);setView("browse-setup");
   const resumeHtml=canResume
-    ? `<div class="browse-resume"><strong>上次翻到：第 ${saved.round||1} 轮 · 第 ${Math.min(saved.pos+1,b._terms.length)} / ${b._terms.length} 张</strong><p>继续后会恢复到上次的词条和正反面。</p></div>`
+    ? `<div class="browse-resume"><strong>上次翻到：第 ${saved.round||1} 轮 · 第 ${Math.min(saved.pos+1,b._terms.length)} / ${b._terms.length} 张</strong><p>继续后会恢复到上次离开的词条和位置。</p></div>`
     : (saved&&saved.done?`<div class="browse-resume"><strong>上一轮已经翻完</strong><p>可以从头再翻一轮，原来的背诵记录不会受到影响。</p></div>`:"");
   const actions=canResume
     ? `<div class="browse-actions"><button class="btn primary" data-act="browse-start" data-bid="${bid}">继续上次翻阅</button><button class="btn sec" data-act="browse-restart" data-bid="${bid}">从头开始</button></div>`
@@ -1805,41 +1852,93 @@ function renderBrowseSetup(bid){
 function startBrowse(bid,restart){
   const saved=state[bid].browseRound;
   if(!restart&&validBrowseRound(bid,saved)&&!saved.done){
-    browseSess={bid,ids:saved.ids.slice(),pos:Math.max(0,Math.min(saved.pos,saved.ids.length-1)),round:saved.round||1,loop:!!saved.loop,random:!!saved.random,flipped:!!saved.flipped,done:false};
+    browseSess={bid,ids:saved.ids.slice(),pos:Math.max(0,Math.min(saved.pos,saved.ids.length-1)),round:saved.round||1,loop:!!saved.loop,random:!!saved.random,done:false};
   }else{
     const prefs=getBrowsePrefs(bid),all=DATA[bid]._terms.map(t=>t._id);
-    browseSess={bid,ids:prefs.random?shuffle(all):all,pos:0,round:1,loop:prefs.loop,random:prefs.random,flipped:false,done:false};
+    browseSess={bid,ids:prefs.random?shuffle(all):all,pos:0,round:1,loop:prefs.loop,random:prefs.random,done:false};
   }
   renderBrowseCard();
 }
-function renderBrowseCard(){
-  if(!browseSess)return renderBrowseSetup(curBook());if(browseSess.done)return renderBrowseDone();
-  const bid=browseSess.bid,b=DATA[bid];let term=b._terms.find(t=>t._id===browseSess.ids[browseSess.pos]);
-  if(!term){browseSess.ids=b._terms.map(t=>t._id);browseSess.pos=0;browseSess.round=1;browseSess.flipped=false;term=b._terms[0];}
+function renderBrowseCard(enterDirection){
+  if(!browseSess)return renderBrowseSetup(curBook());
+  if(browseSess.done)return renderBrowseDone();
+  const bid=browseSess.bid,b=DATA[bid];
+  let term=b._terms.find(t=>t._id===browseSess.ids[browseSess.pos]);
+  if(!term){
+    browseSess.ids=b._terms.map(t=>t._id);
+    browseSess.pos=0;browseSess.round=1;
+    term=b._terms[0];
+  }
   if(!term)return renderBrowseSetup(bid);
-  const pos=browseSess.pos+1,total=browseSess.ids.length,note=browseNote(term),enClass=term.e.length>48?"long":term.e.length>27?"medium":"";
+  const pos=browseSess.pos+1,total=browseSess.ids.length;
+  const note=browseNote(term);
+  const enClass=term.e.length>48?"long":term.e.length>27?"medium":"";
+  const motion=enterDirection>0?"browse-motion-next":enterDirection<0?"browse-motion-prev":"";
   setAccent(bid);setView("browse");
   app.innerHTML=`
-    <div class="topbar"><button class="back" data-act="home">‹</button><div class="title">随手翻翻 · ${esc(b.title)}</div><div class="meta">${pos}/${total}</div><button class="undo" data-act="browse-settings">设置</button></div>
-    <div class="progwrap"><div class="prog"><span class="mode">${browseSess.loop?"循环浏览":"单轮浏览"} · 第 ${browseSess.round} 轮</span><span>${esc(term._ch||"")}</span></div><div class="bar"><i style="width:${Math.round(pos/total*100)}%"></i></div></div>
-    <div class="scroll"><div class="browse-instruction">先自己回忆含义，再轻触卡片翻面</div>
-      <button class="browse-card ${browseSess.flipped?"flipped":""}" type="button" data-act="browse-flip" aria-label="翻转卡片"><span class="browse-inner">
-        <span class="browse-face front"><span class="tape ${bid==="bio"?"o":""}"></span><span class="browse-kicker">ENGLISH · TERM</span><span class="browse-term ${enClass}">${esc(term.e)}</span>
-          ${term.p&&term.p!=="/"?`<span class="browse-pron">${esc(term.p)}</span>`:""}<span class="browse-chapter">${esc(term._ch||"")}</span><span class="browse-tap">轻触卡片 · 查看中文释义</span></span>
-        <span class="browse-face back"><span class="browse-meaning-label">中文释义</span><span class="browse-meaning">${esc(term.m)}</span><span class="browse-note"><b>一句话解释</b>${note}</span><span class="browse-chapter">${esc(term._ch||"")}</span></span>
-      </span></button>
-      <div class="browse-instruction">${browseSess.flipped?"已显示背面 · 点击卡片可返回英文":"正面只显示英文，试着先回忆再翻面"}</div><div class="spacer"></div>
+    <div class="topbar">
+      <button class="back" data-act="home">‹</button>
+      <div class="title">随手翻翻 · ${esc(b.title)}</div>
+      <div class="meta">${pos}/${total}</div>
+      <button class="undo" data-act="browse-settings">设置</button>
     </div>
-    <div class="footbar browse-foot"><button class="btn sec" data-act="browse-prev" ${pos===1?"disabled":""}>上一张</button><button class="btn sec" data-act="browse-flip">${browseSess.flipped?"看正面":"翻到背面"}</button><button class="btn primary" data-act="browse-next">${pos===total?(browseSess.loop?"下一轮 ↻":"完成本轮 ✓"):"下一张 ›"}</button></div>`;
+    <div class="progwrap">
+      <div class="prog">
+        <span class="mode">${browseSess.loop?"循环浏览":"单轮浏览"} · 第 ${browseSess.round} 轮</span>
+        <span>${esc(term._ch||"")}</span>
+      </div>
+      <div class="bar"><i style="width:${Math.round(pos/total*100)}%"></i></div>
+    </div>
+    <div class="scroll">
+      <div class="browse-instruction">左滑下一张 · 右滑上一张，也可以使用下方按钮</div>
+      <div class="browse-card ${motion}" tabindex="0" role="group" aria-label="单词卡片，可左右滑动切换">
+        <div class="browse-sheet">
+          <div class="browse-sheet-top">
+            <span class="tape ${bid==="bio"?"o":""}"></span>
+            <span class="browse-kicker">ENGLISH · TERM</span>
+            <span class="browse-term ${enClass}">${esc(term.e)}</span>
+            ${term.p&&term.p!=="/"?`<span class="browse-pron">${esc(term.p)}</span>`:""}
+          </div>
+          <div class="browse-divider"></div>
+          <section class="browse-answer">
+            <span class="browse-meaning-label">中文释义</span>
+            <div class="browse-meaning">${esc(term.m)}</div>
+          </section>
+          <div class="browse-divider"></div>
+          <section class="browse-note">
+            <b>一句话解释</b>
+            <span>${note}</span>
+          </section>
+          <div class="browse-chapter">${esc(term._ch||"")}</div>
+        </div>
+      </div>
+      <div class="browse-instruction">${browseSess.random?"随机顺序":"按章节顺序"} · 第 ${browseSess.round} 轮</div>
+      <div class="spacer"></div>
+    </div>
+    <div class="footbar browse-foot">
+      <button class="btn sec" data-act="browse-prev" ${pos===1?"disabled":""}>‹ 上一张</button>
+      <button class="btn primary" data-act="browse-next">${pos===total&&!browseSess.loop?"完成本轮 ✓":"下一张 ›"}</button>
+    </div>`;
   saveBrowsePos();
 }
 function advanceBrowse(direction){
   if(!browseSess||browseSess.done)return;
-  if(direction<0){if(browseSess.pos<=0)return;browseSess.pos--;browseSess.flipped=false;}
-  else if(browseSess.pos<browseSess.ids.length-1){browseSess.pos++;browseSess.flipped=false;}
-  else if(browseSess.loop){browseSess.round++;const all=DATA[browseSess.bid]._terms.map(t=>t._id);browseSess.ids=browseSess.random?shuffle(all):all;browseSess.pos=0;browseSess.flipped=false;}
-  else browseSess.done=true;
-  saveBrowsePos();if(browseSess.done)renderBrowseDone();else renderBrowseCard();
+  if(direction<0){
+    if(browseSess.pos<=0)return;
+    browseSess.pos--;
+  }else if(browseSess.pos<browseSess.ids.length-1){
+    browseSess.pos++;
+  }else if(browseSess.loop){
+    browseSess.round++;
+    const all=DATA[browseSess.bid]._terms.map(t=>t._id);
+    browseSess.ids=browseSess.random?shuffle(all):all;
+    browseSess.pos=0;
+  }else{
+    browseSess.done=true;
+  }
+  saveBrowsePos();
+  if(browseSess.done)renderBrowseDone();
+  else renderBrowseCard(direction);
 }
 function renderBrowseDone(){
   if(!browseSess)return renderBrowseSetup(curBook());const b=DATA[browseSess.bid];setAccent(browseSess.bid);setView("browse-done");
@@ -2879,6 +2978,25 @@ function renderWrong(bid){
 }
 
 /* ============ 事件 ============ */
+
+let browsePointerStart = null;
+app.addEventListener("pointerdown",e=>{
+  if(!browseSess||browseSess.done||!e.isPrimary)return;
+  const card=e.target.closest(".browse-card");
+  if(!card)return;
+  if(e.pointerType==="mouse"&&e.button!==0)return;
+  browsePointerStart={id:e.pointerId,x:e.clientX,y:e.clientY};
+  try{card.setPointerCapture(e.pointerId);}catch(err){}
+});
+app.addEventListener("pointerup",e=>{
+  if(!browsePointerStart||e.pointerId!==browsePointerStart.id)return;
+  const start=browsePointerStart;browsePointerStart=null;
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;
+  if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;
+  advanceBrowse(dx<0?1:-1);
+});
+app.addEventListener("pointercancel",()=>{browsePointerStart=null;});
+
 app.addEventListener("click", e=>{
   const el = e.target.closest("[data-act]");
   if(!el) return;
@@ -2916,7 +3034,6 @@ app.addEventListener("click", e=>{
   if(act==="browse-start"){startBrowse(bid,false);return;}
   if(act==="browse-restart"){startBrowse(bid,true);return;}
   if(act==="browse-settings"){renderBrowseSetup(bid);return;}
-  if(act==="browse-flip"){if(!browseSess||browseSess.done)return;browseSess.flipped=!browseSess.flipped;saveBrowsePos();renderBrowseCard();return;}
   if(act==="browse-prev"){advanceBrowse(-1);return;}
   if(act==="browse-next"){advanceBrowse(1);return;}
 
