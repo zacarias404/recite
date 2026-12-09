@@ -794,73 +794,42 @@
 }
 
 
-/* 随手翻翻：锁定视口，避免整页上下滚动抢走横向手势 */
-#app.browse{
-  height:100vh;height:100dvh;min-height:0;overflow:hidden;
-}
-#app.browse>.topbar,
-#app.browse>.progwrap,
-#app.browse>.browse-foot{flex:0 0 auto}
-#app.browse>.scroll{
-  flex:1 1 auto;min-height:0;overflow:hidden;
-  display:flex;flex-direction:column;overscroll-behavior:contain;
-}
-#app.browse .browse-instruction{flex:0 0 auto;padding:7px 14px 0}
+/* 随手翻翻：固定浏览视口，手势只在卡片区域识别 */
+#app.browse{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+#app.browse>.topbar,#app.browse>.progwrap,#app.browse>.browse-foot{flex:0 0 auto}
+#app.browse>.scroll{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#app.browse .browse-instruction{flex:0 0 auto;padding:6px 14px 0}
 #app.browse .browse-card{
-  flex:1 1 auto;min-height:0;height:auto;align-self:stretch;
-  display:flex;flex-direction:column;margin:8px auto;
-  touch-action:pan-y pinch-zoom;cursor:grab;overflow:visible;
+  flex:1 1 auto;min-height:0;height:auto;align-self:stretch;display:flex;flex-direction:column;
+  margin:7px auto;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;overflow:visible
 }
-#app.browse .browse-card:active{cursor:grabbing}
 #app.browse .browse-sheet{
-  flex:1 1 auto;height:100%;min-height:0;max-height:none;
-  overflow-y:auto;overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom;
-  transition:transform .24s cubic-bezier(.2,.75,.25,1),opacity .24s ease;
-  will-change:transform;
+  flex:1 1 auto;height:100%;min-height:0;max-height:none;overflow-y:auto;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom;
+  transition:transform .18s ease-out,opacity .18s ease-out;will-change:transform
 }
 #app.browse .browse-card.is-dragging .browse-sheet{
-  transition:none;
-  transform:translate3d(var(--browse-drag-x,0px),0,0) rotate(var(--browse-drag-tilt,0deg));
-  opacity:var(--browse-drag-opacity,1);
+  transition:none;transform:translate3d(var(--browse-drag-x,0px),0,0) rotate(var(--browse-drag-tilt,0deg));
+  opacity:var(--browse-drag-opacity,1)
 }
-#app.browse .browse-card.browse-swipe-out-next .browse-sheet{
-  animation:browse-exit-next .23s cubic-bezier(.45,0,.8,.35) both;
-  pointer-events:none;
-}
-#app.browse .browse-card.browse-swipe-out-prev .browse-sheet{
-  animation:browse-exit-prev .23s cubic-bezier(.45,0,.8,.35) both;
-  pointer-events:none;
-}
-@keyframes browse-exit-next{
-  from{opacity:var(--browse-drag-opacity,1);transform:translate3d(var(--browse-drag-x,0px),0,0) rotate(var(--browse-drag-tilt,0deg))}
-  to{opacity:0;transform:translate3d(-110%,0,0) rotate(-5deg)}
-}
-@keyframes browse-exit-prev{
-  from{opacity:var(--browse-drag-opacity,1);transform:translate3d(var(--browse-drag-x,0px),0,0) rotate(var(--browse-drag-tilt,0deg))}
-  to{opacity:0;transform:translate3d(110%,0,0) rotate(5deg)}
-}
+#app.browse .browse-motion-next .browse-sheet{animation:browse-enter-next .28s cubic-bezier(.2,.75,.25,1) both}
+#app.browse .browse-motion-prev .browse-sheet{animation:browse-enter-prev .28s cubic-bezier(.2,.75,.25,1) both}
 @keyframes browse-enter-next{
-  from{opacity:.3;transform:translate3d(42px,0,0) rotate(1.4deg) scale(.985)}
-  to{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+  from{opacity:.35;transform:translate3d(38px,0,0) rotate(1deg)}
+  to{opacity:1;transform:translate3d(0,0,0) rotate(0)}
 }
 @keyframes browse-enter-prev{
-  from{opacity:.3;transform:translate3d(-42px,0,0) rotate(-1.4deg) scale(.985)}
-  to{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}
+  from{opacity:.35;transform:translate3d(-38px,0,0) rotate(-1deg)}
+  to{opacity:1;transform:translate3d(0,0,0) rotate(0)}
 }
-#app.browse .browse-motion-next .browse-sheet{animation:browse-enter-next .32s cubic-bezier(.18,.78,.25,1) both}
-#app.browse .browse-motion-prev .browse-sheet{animation:browse-enter-prev .32s cubic-bezier(.18,.78,.25,1) both}
 #app.browse .browse-foot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 @media(max-height:700px){
   #app.browse .browse-sheet{padding:14px 16px 12px;gap:8px}
-  #app.browse .browse-instruction{padding-top:4px}
+  #app.browse .browse-instruction{padding-top:3px}
 }
 @media(prefers-reduced-motion:reduce){
-  #app.browse .browse-sheet{transition:none!important}
-  #app.browse .browse-motion-next .browse-sheet,
-  #app.browse .browse-motion-prev .browse-sheet,
-  #app.browse .browse-swipe-out-next .browse-sheet,
-  #app.browse .browse-swipe-out-prev .browse-sheet{animation:none!important}
+  #app.browse .browse-sheet{transition:none!important;animation:none!important}
 }
 
 </style>
@@ -1920,7 +1889,6 @@ function renderBrowseSetup(bid){
     </div>`;
 }
 function startBrowse(bid,restart){
-  browseTransitioning=false;
   browsePointerStart=null;
   const saved=state[bid].browseRound;
   if(!restart&&validBrowseRound(bid,saved)&&!saved.done){
@@ -3050,78 +3018,44 @@ function renderWrong(bid){
 /* ============ 事件 ============ */
 
 let browsePointerStart = null;
-let browseTransitioning = false;
 
-function clearBrowseDrag(card){
-  if(!card)return;
-  card.classList.remove("is-dragging");
-  card.style.removeProperty("--browse-drag-x");
-  card.style.removeProperty("--browse-drag-tilt");
-  card.style.removeProperty("--browse-drag-opacity");
-}
-
+/* 翻页直接更新数据，再由新卡片执行入场动画。
+   不等待 animationend，避免移动端漏发事件后把浏览状态锁死。 */
 function animateBrowseAdvance(direction, card){
-  if(!browseSess||browseSess.done||browseTransitioning)return;
-  card=card||app.querySelector(".browse-card");
+  if(!browseSess||browseSess.done)return;
   if(direction<0&&browseSess.pos<=0){
-    clearBrowseDrag(card);
+    if(card){
+      card.classList.remove("is-dragging");
+      card.style.removeProperty("--browse-drag-x");
+      card.style.removeProperty("--browse-drag-tilt");
+      card.style.removeProperty("--browse-drag-opacity");
+    }
     return;
   }
-  if(!card){advanceBrowse(direction);return;}
-  const sheet=card.querySelector(".browse-sheet");
-  if(!sheet){advanceBrowse(direction);return;}
-
-  browseTransitioning=true;
-  card.classList.remove("is-dragging","browse-motion-next","browse-motion-prev");
-  card.classList.add(direction>0?"browse-swipe-out-next":"browse-swipe-out-prev");
-
-  const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced){
-    browseTransitioning=false;
-    advanceBrowse(direction);
-    return;
-  }
-
-  const sessionAtStart=browseSess;
-  let finished=false;
-  const finish=()=>{
-    if(finished)return;
-    finished=true;
-    sheet.removeEventListener("animationend",onAnimationEnd);
-    if(browseSess!==sessionAtStart)return;
-    browseTransitioning=false;
-    advanceBrowse(direction);
-  };
-  const onAnimationEnd=event=>{
-    if(event.target===sheet)finish();
-  };
-  sheet.addEventListener("animationend",onAnimationEnd);
-  window.setTimeout(finish,360);
+  advanceBrowse(direction);
 }
 
 app.addEventListener("pointerdown",e=>{
-  if(!browseSess||browseSess.done||browseTransitioning||!e.isPrimary)return;
+  if(!browseSess||browseSess.done||!e.isPrimary)return;
   const card=e.target.closest(".browse-card");
   if(!card)return;
   if(e.pointerType==="mouse"&&e.button!==0)return;
-  const now=window.performance&&performance.now?performance.now():Date.now();
-  browsePointerStart={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,
-    startedAt:now,axis:null,card};
+  browsePointerStart={id:e.pointerId,x:e.clientX,y:e.clientY,axis:null,card};
 });
 
-app.addEventListener("pointermove",e=>{
+/* 在 window 上接收结束事件，手指移出卡片边缘也不会丢失 pointerup。 */
+window.addEventListener("pointermove",e=>{
   const p=browsePointerStart;
   if(!p||e.pointerId!==p.id)return;
   const dx=e.clientX-p.x,dy=e.clientY-p.y;
   const ax=Math.abs(dx),ay=Math.abs(dy);
 
   if(!p.axis){
-    if(Math.max(ax,ay)<8)return;
-    if(ax>ay*1.2){
+    if(Math.max(ax,ay)<9)return;
+    if(ax>ay*1.25){
       p.axis="x";
-      try{p.card.setPointerCapture(e.pointerId);}catch(err){}
       p.card.classList.add("is-dragging");
-    }else if(ay>ax*1.2){
+    }else if(ay>ax*1.15){
       p.axis="y";
       return;
     }else{
@@ -3130,39 +3064,45 @@ app.addEventListener("pointermove",e=>{
   }
   if(p.axis!=="x")return;
 
-  e.preventDefault();
+  if(e.cancelable)e.preventDefault();
   const width=Math.max(p.card.clientWidth,260);
-  const bounded=Math.max(-width*.78,Math.min(width*.78,dx));
-  const opacity=Math.max(.62,1-Math.abs(bounded)/(width*2.2));
+  const bounded=Math.max(-width*.7,Math.min(width*.7,dx));
   p.card.style.setProperty("--browse-drag-x",bounded+"px");
-  p.card.style.setProperty("--browse-drag-tilt",(bounded/width*5)+"deg");
-  p.card.style.setProperty("--browse-drag-opacity",String(opacity));
-  p.lastX=e.clientX;p.lastY=e.clientY;
-});
+  p.card.style.setProperty("--browse-drag-tilt",(bounded/width*4)+"deg");
+  p.card.style.setProperty("--browse-drag-opacity",String(Math.max(.68,1-Math.abs(bounded)/(width*2.5))));
+},{passive:false});
 
-app.addEventListener("pointerup",e=>{
+window.addEventListener("pointerup",e=>{
   const p=browsePointerStart;
   if(!p||e.pointerId!==p.id)return;
   browsePointerStart=null;
-  if(p.axis!=="x")return;
-
+  if(p.axis!=="x"){
+    p.card.classList.remove("is-dragging");
+    return;
+  }
   const dx=e.clientX-p.x;
-  const elapsed=Math.max(1,(window.performance&&performance.now?performance.now():Date.now())-p.startedAt);
-  const velocity=Math.abs(dx)/elapsed;
-  const enough=Math.abs(dx)>=56||(Math.abs(dx)>=28&&velocity>=0.48);
   const direction=dx<0?1:-1;
-  if(!enough||(direction<0&&browseSess&&browseSess.pos<=0)){
-    clearBrowseDrag(p.card);
+  const threshold=Math.max(52,p.card.clientWidth*.16);
+  if(Math.abs(dx)<threshold||(direction<0&&browseSess&&browseSess.pos<=0)){
+    p.card.classList.remove("is-dragging");
+    p.card.style.removeProperty("--browse-drag-x");
+    p.card.style.removeProperty("--browse-drag-tilt");
+    p.card.style.removeProperty("--browse-drag-opacity");
     return;
   }
   animateBrowseAdvance(direction,p.card);
 });
 
-app.addEventListener("pointercancel",e=>{
-  if(!browsePointerStart)return;
-  if(e.pointerId!==browsePointerStart.id)return;
-  clearBrowseDrag(browsePointerStart.card);
+window.addEventListener("pointercancel",e=>{
+  if(!browsePointerStart||e.pointerId!==browsePointerStart.id)return;
+  const card=browsePointerStart.card;
   browsePointerStart=null;
+  if(card){
+    card.classList.remove("is-dragging");
+    card.style.removeProperty("--browse-drag-x");
+    card.style.removeProperty("--browse-drag-tilt");
+    card.style.removeProperty("--browse-drag-opacity");
+  }
 });
 
 app.addEventListener("click", e=>{
