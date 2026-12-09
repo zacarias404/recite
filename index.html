@@ -1920,6 +1920,8 @@ function renderBrowseSetup(bid){
     </div>`;
 }
 function startBrowse(bid,restart){
+  browseTransitioning=false;
+  browsePointerStart=null;
   const saved=state[bid].browseRound;
   if(!restart&&validBrowseRound(bid,saved)&&!saved.done){
     browseSess={bid,ids:saved.ids.slice(),pos:Math.max(0,Math.min(saved.pos,saved.ids.length-1)),round:saved.round||1,loop:!!saved.loop,random:!!saved.random,done:false};
@@ -3080,11 +3082,13 @@ function animateBrowseAdvance(direction, card){
     return;
   }
 
+  const sessionAtStart=browseSess;
   let finished=false;
   const finish=()=>{
     if(finished)return;
     finished=true;
     sheet.removeEventListener("animationend",onAnimationEnd);
+    if(browseSess!==sessionAtStart)return;
     browseTransitioning=false;
     advanceBrowse(direction);
   };
