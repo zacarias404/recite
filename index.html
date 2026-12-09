@@ -1787,6 +1787,10 @@ function renderBrowseSetup(bid){
     <div class="scroll browse-setup-scroll">
       <div class="paper browse-intro"><div class="eyebrow">CASUAL BROWSE · 轻量浏览</div><h1>一张一张，随手翻</h1><p>先看英文，想一想中文含义；翻到背面，再看一句话解释。这里不判对错，也不改动原有背诵记录。</p><div class="browse-current">当前词书：${esc(b.title)} · 共 ${b._terms.length} 个词条</div></div>
       <div class="paper browse-settings">
+        <div class="browse-setting"><div class="browse-setting-label">先选择要翻的词书</div><div class="browse-options">
+          <button class="browse-choice ${bid==="cell"?"active":""}" data-act="browse-book" data-book="cell">细胞生物学 · ${DATA.cell._terms.length} 词</button>
+          <button class="browse-choice ${bid==="bio"?"active":""}" data-act="browse-book" data-book="bio">生物化学 · ${DATA.bio._terms.length} 词</button>
+        </div></div>
         <div class="browse-setting"><div class="browse-setting-label">卡片顺序</div><div class="browse-options">
           <button class="browse-choice ${prefs.random?"":"active"}" data-act="browse-pref" data-bid="${bid}" data-pref="random" data-value="0">按章节顺序</button>
           <button class="browse-choice ${prefs.random?"active":""}" data-act="browse-pref" data-bid="${bid}" data-pref="random" data-value="1">随机打乱</button>
@@ -2903,6 +2907,9 @@ app.addEventListener("click", e=>{
   if(act==="new"){ startNew(bid); return; }
   if(act==="review"){ startReview(bid); return; }
   if(act==="browse"){renderBrowseSetup(bid);return;}
+  if(act==="browse-book"){
+    const next=el.dataset.book==="bio"?"bio":"cell";state.curBook=next;saveState();renderBrowseSetup(next);return;
+  }
   if(act==="browse-pref"){
     const prefs=getBrowsePrefs(bid);prefs[el.dataset.pref]=el.dataset.value==="1";state[bid].browsePrefs=prefs;saveState();renderBrowseSetup(bid);return;
   }
