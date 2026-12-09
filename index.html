@@ -706,6 +706,46 @@
     .bigbtn .t2{font-size:12px;}
     .hfoot{padding-top:6px;}
   }
+
+/* 随手翻翻：独立卡片浏览 */
+#app.browse{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+#app.browse .scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#app.browse-setup .browse-setup-scroll{flex:1 1 auto;min-height:0;overflow-y:auto}
+.browse-entry{margin-top:11px}.browse-entry .ic{background:#fff1df;color:#bd7438}
+.browse-intro{margin:14px 18px;padding:20px}.browse-intro .eyebrow{font-family:var(--hand-en);font-size:12px;letter-spacing:2px;color:var(--orange);font-weight:800}
+.browse-intro h1{font-size:26px;line-height:1.25;margin:7px 0 5px;font-weight:900}.browse-intro p{font-size:13px;line-height:1.65;color:var(--ink-soft);margin:0}
+.browse-current{font-size:12px;color:var(--green-deep);font-weight:800;margin-top:12px}
+.browse-settings{margin:12px 18px;padding:17px 18px}.browse-setting{padding:7px 0 13px}.browse-setting+.browse-setting{border-top:1px dashed var(--line);padding-top:14px}
+.browse-setting-label{font-size:14px;font-weight:850;margin-bottom:9px}.browse-options{display:flex;gap:8px}
+.browse-choice{flex:1;min-height:43px;padding:8px 9px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink-soft);font-size:13px;font-weight:750}
+.browse-choice.active{background:#eaf4eb;border-color:var(--green);color:var(--green-deep)}
+.browse-explain{font-size:12px;color:var(--ink-soft);line-height:1.65;margin:2px 0 0}
+.browse-resume{margin:13px 18px;padding:15px 17px;background:#fdf7db;border:1.5px solid #e8dfb2;border-radius:14px 6px 14px 6px/6px 14px 6px 14px;color:#6d6137}
+.browse-resume strong{display:block;font-size:15px;margin-bottom:4px}.browse-resume p{font-size:12px;line-height:1.6;margin:4px 0 0;color:#81774e}
+.browse-actions{display:flex;gap:9px;margin:14px 18px 20px}.browse-actions .btn{min-width:0;padding:13px 9px;font-size:14px}
+.browse-actions .btn.sec{flex:1;background:var(--card);border:2px solid var(--line);color:var(--ink)}.browse-actions .btn.primary{flex:1.2}
+.browse-instruction{text-align:center;font-size:12px;color:var(--ink-soft);padding:8px 18px 0}
+.browse-card{display:block;width:calc(100% - 36px);max-width:620px;margin:14px auto 12px;padding:0;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;perspective:1300px}
+.browse-inner{display:block;position:relative;height:min(55vh,470px);min-height:310px;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.2,.72,.25,1)}
+.browse-card.flipped .browse-inner{transform:rotateY(180deg)}
+.browse-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow-y:auto;padding:25px 22px 21px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--line);background:var(--card);border-radius:255px 14px 225px 16px/16px 225px 14px 255px;box-shadow:0 2px 0 #00000004,0 12px 28px #3c5a3c12}
+.browse-face.front{text-align:center;background:linear-gradient(145deg,#fffefb,#f7faf3)}.browse-face.back{transform:rotateY(180deg);justify-content:flex-start;align-items:stretch;text-align:left;background:linear-gradient(145deg,#fbfff9,#eff6ec);padding:27px 23px 20px}
+.browse-face .tape{top:-2px;left:24px}.browse-kicker{font-family:var(--hand-en);font-size:12px;letter-spacing:2.2px;color:var(--orange);font-weight:800}
+.browse-term{display:block;width:100%;font-size:clamp(29px,7vw,46px);font-weight:900;line-height:1.2;letter-spacing:-.5px;overflow-wrap:anywhere;text-align:center}
+.browse-term.medium{font-size:clamp(24px,5.5vw,36px)}.browse-term.long{font-size:clamp(19px,4.3vw,28px);line-height:1.34}
+.browse-pron{font-family:var(--hand-en);font-size:16px;color:var(--ink-soft)}.browse-chapter{display:block;font-size:12px;color:var(--ink-soft);line-height:1.5;text-align:center}
+.browse-tap{display:block;margin-top:12px;font-family:var(--hand);font-size:15px;color:var(--green-deep);opacity:.78}
+.browse-meaning-label{display:block;font-family:var(--hand-en);font-size:12px;letter-spacing:1.8px;color:var(--orange);font-weight:800}
+.browse-meaning{display:block;font-size:clamp(22px,5.5vw,30px);line-height:1.48;font-weight:900;overflow-wrap:anywhere;color:var(--green-deep);padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.browse-note{display:block;font-size:14px;line-height:1.8;color:#4e5b4d;overflow-y:auto}.browse-note b{display:block;font-size:12px;letter-spacing:.7px;color:var(--orange);margin-bottom:5px}
+.browse-face.back .browse-chapter{text-align:left;margin-top:auto;padding-top:10px}
+.browse-foot{gap:8px}.browse-foot .btn,.browse-foot .btn.sec{flex:1 1 0;min-width:0;margin:0;padding:0 7px;height:52px;font-size:14px}
+.browse-foot .btn.primary{background:var(--green);color:#fff}.browse-foot .btn:disabled{opacity:.3}
+.browse-done{margin:35px 20px 20px;padding:30px 22px;text-align:center}.browse-done .symbol{font-size:42px;color:var(--green);line-height:1.2}
+.browse-done h2{font-size:22px;margin:12px 0 6px}.browse-done p{font-size:13px;color:var(--ink-soft);line-height:1.7;margin:4px 0 16px}
+@media(min-width:760px){.browse-intro,.browse-settings,.browse-resume,.browse-actions{max-width:640px;margin-left:auto;margin-right:auto}.browse-intro{padding:24px 26px}.browse-settings{padding:20px 24px}.browse-card{width:calc(100% - 60px)}.browse-inner{height:min(58vh,500px);min-height:350px}.browse-face{padding:34px 40px}.browse-face.back{padding:34px 40px}.browse-note{font-size:16px}.browse-instruction{font-size:13px;padding-top:11px}.browse-foot .btn,.browse-foot .btn.sec{height:58px;font-size:16px}}
+@media(max-height:700px){.browse-inner{height:320px;min-height:280px}.browse-face,.browse-face.back{padding:18px;gap:8px}.browse-tap{margin-top:5px}.browse-foot .btn,.browse-foot .btn.sec{height:48px}}
+
 </style>
 </head>
 <body>
@@ -1596,6 +1636,121 @@ function briefNote(t){
   for(const k of keys){ if(k && NOTES[k]) return esc(NOTES[k]); }
   return "";
 }
+const BROWSE_REWRITES = {
+"细胞学说":"细胞学说认为细胞是生物体结构和功能的基本单位，细胞来自已有细胞。",
+"原核细胞":"没有核膜和典型膜性细胞器，遗传物质集中在拟核区域的细胞。",
+"真核细胞":"具有核膜包被的细胞核，并含有多种膜性细胞器的细胞。",
+"病毒":"由核酸和蛋白质外壳等组成、必须依赖宿主细胞完成增殖的非细胞型生命体。",
+"超微结构":"需要借助电子显微镜观察的细胞精细结构，如膜、核糖体和细胞骨架。",
+"质粒":"染色体外能够独立复制的DNA分子，常被用作基因工程载体。",
+"支原体":"没有细胞壁、由细胞膜包围的最小型可独立增殖细菌。",
+"古细菌/古核细胞":"与细菌和真核生物不同的一类原核生物，膜脂和遗传信息系统具有独特特征。",
+"朊病毒":"不含核酸、能诱导正常蛋白质异常折叠并引发疾病的感染性蛋白颗粒。",
+"原生质体":"细胞壁被酶去除后留下的、仍由细胞膜包围的活细胞部分。",
+"类病毒":"只由小型环状单链RNA构成、没有蛋白质外壳的植物病原体。",
+"中膜体":"曾被认为是细菌质膜内陷形成的结构，现通常认为多为固定制样造成的伪影。",
+"光脱色恢复技术/荧光漂白恢复技术":"先漂白局部荧光，再测量荧光恢复速度，以分析膜分子或蛋白质的移动性。",
+"组织培养（狭义指组织块培养）":"将离体组织块置于适宜条件下培养，使细胞迁出或组织维持活性的技术。",
+"原代细胞培养":"直接取自组织或器官并进行的首次体外培养，通常更接近体内状态。",
+"流式细胞术":"让细胞逐个通过激光检测区，根据散射光和荧光信号进行分析或分选。",
+"酵母双杂交技术":"利用转录因子结构域重组报告系统，在酵母细胞中筛查蛋白质相互作用。",
+"免疫印迹":"先分离并转移蛋白质，再用特异性抗体检测目标蛋白的方法。",
+"激光扫描共焦显微镜":"用针孔排除焦平面外的杂散光，获得光学切片和较清晰的三维图像。",
+"膜整合蛋白/内在膜蛋白":"嵌入脂质双层、部分结构与膜疏水核心直接接触的膜蛋白。",
+"外在膜蛋白/周边膜蛋白":"通过静电作用或与其他膜蛋白结合附着在膜表面的蛋白质。",
+"流动镶嵌模型":"将生物膜描述为脂质双层中镶嵌可移动蛋白质的动态结构模型。",
+"简单扩散":"物质顺浓度或电化学梯度直接穿过膜，不需要转运蛋白和代谢能量。",
+"协助扩散":"物质顺梯度经通道蛋白或载体蛋白跨膜移动的被动运输方式。",
+"主动运输":"物质逆电化学梯度移动、需要能量驱动的跨膜运输过程。",
+"Na+-K+泵":"每水解一个ATP通常将3个Na⁺泵出、2个K⁺泵入细胞的P型泵。",
+"葡糖转运蛋白家族":"通过易化扩散将葡萄糖等己糖沿浓度梯度转运过细胞膜的蛋白家族。",
+"受体介导的胞吞作用":"配体先与膜受体结合，再通过包被小窝和囊泡被选择性摄入细胞。",
+"内质网":"负责分泌蛋白和膜蛋白合成、折叠及部分脂质合成的膜性细胞器。",
+"溶酶体":"含多种酸性水解酶、负责细胞内大分子和细胞器降解的细胞器。",
+"自噬作用":"细胞将自身受损蛋白或细胞器包裹并送入溶酶体降解的过程。",
+"信号肽/信号序列":"引导蛋白质到达特定细胞器或膜系统的氨基酸序列。",
+"信号识别颗粒":"结合新生肽信号序列并将核糖体引导至内质网膜的核糖核蛋白复合体。",
+"内在停止转移锚定序列":"使多肽停止穿膜并固定在脂质双层中的疏水序列。",
+"可溶性NSF偶联蛋白质受体":"介导囊泡与靶膜识别和融合的SNARE蛋白家族。",
+"ATP合酶":"利用跨膜质子动力势催化ADP与无机磷酸合成ATP的酶复合体。",
+"线粒体":"具有双层膜和自身DNA、主要进行有氧呼吸并合成ATP的细胞器。",
+"叶绿体":"植物和藻类进行光合作用、具有类囊体和自身遗传系统的质体。",
+"微丝":"由肌动蛋白聚合形成的细胞骨架纤维，参与细胞运动、形态维持和胞质分裂。",
+"微管":"由α、β微管蛋白组成的中空管状骨架，参与细胞器运输和纺锤体形成。",
+"中间丝又称中间纤维":"由多种纤维蛋白组成、机械强度较高的骨架纤维，帮助细胞抵抗拉伸。",
+"微管组织中心":"负责微管成核和组织排列的细胞结构，动物细胞中常由中心体承担。",
+"胞质分裂环/收缩环":"由肌动蛋白和肌球蛋白组成、收缩后将动物细胞分成两个子细胞的结构。",
+"微管相关蛋白":"结合微管并调节其稳定性、间距或与其他结构连接的蛋白质。",
+"核定位信号":"引导蛋白质经核孔进入细胞核的短氨基酸序列。",
+"核仁组织区":"含有核糖体RNA基因、参与核仁形成的染色体区域。",
+"动粒/着丝点":"组装在着丝粒区域、连接纺锤体微管并驱动染色体分离的蛋白质结构。",
+"细胞通讯/细胞通信":"细胞通过信号分子或直接接触交换信息并协调活动的过程。",
+"信号级联（可产生信号放大）":"一个信号依次激活多个下游分子、逐级传递并放大细胞应答的过程。",
+"钙调蛋白":"结合Ca²⁺后改变构象并调节多种靶酶活性的钙结合蛋白。",
+"CDK抑制因子":"结合并抑制周期蛋白依赖性激酶、限制细胞周期推进的蛋白质。",
+"成体干细胞/组织干细胞":"存在于成年组织中、负责组织维持和损伤修复的干细胞。",
+"选择素/选凝素":"识别特定糖链、介导白细胞滚动和细胞短暂黏附的黏附分子。",
+"免疫球蛋白超家族":"具有免疫球蛋白样结构域、参与细胞识别和黏附的一类蛋白质。",
+"氨基酸":"同时含有氨基和羧基、是蛋白质基本组成单位的有机分子。",
+"肽键":"一个氨基酸的羧基与另一氨基酸的氨基脱水形成的共价键。",
+"一级结构":"蛋白质中氨基酸残基按顺序连接形成的线性序列。",
+"二级结构":"多肽主链局部规则折叠形成的结构，典型形式包括α螺旋和β折叠。",
+"α-螺旋":"多肽主链沿螺旋排列、由链内氢键稳定的常见二级结构。",
+"β-折叠":"多条伸展的多肽链或链段通过氢键排列形成的片层结构。",
+"三级结构":"单条多肽链所有结构域和二级结构进一步折叠形成的整体三维构象。",
+"四级结构":"由两条或多条多肽亚基组装形成的蛋白质空间结构。",
+"模体（基序）":"蛋白质中由多个二级结构按特定方式组合形成的常见结构模式。",
+"变性":"蛋白质天然空间构象被破坏、导致活性或溶解性质改变的过程。",
+"别构效应（变构效应）":"配体结合蛋白质非活性部位后改变其构象并调节活性的现象。",
+"酶":"能够降低反应活化能、加快生化反应而自身不被消耗的生物催化剂。",
+"底物":"被酶识别并发生化学转化的反应物。",
+"活性中心（活性部位）":"酶中结合底物并直接参与催化反应的三维区域。",
+"辅因子":"酶发挥活性所需的非蛋白质组分，包括金属离子和辅酶等。",
+"辅酶":"与酶协同作用、常在反应中携带电子或化学基团的有机小分子。",
+"脱辅酶（酶蛋白）":"去除所需辅因子后剩余的蛋白质部分，通常本身无完整催化活性。",
+"全酶":"由酶蛋白和所需辅因子共同组成、具有催化活性的完整酶。",
+"诱导契合":"底物结合促使酶活性中心发生构象调整、增强催化匹配的模型。",
+"米氏常数（Km）":"米氏酶动力学中反应速率达到最大速率一半时的底物浓度指标。",
+"DNA":"以脱氧核糖为骨架、通常呈双链结构并储存遗传信息的核酸。",
+"RNA":"以核糖为骨架的核酸，参与遗传信息表达、调控和催化。",
+"转录":"以DNA为模板合成RNA的过程。",
+"翻译":"核糖体读取mRNA密码子并按顺序合成多肽的过程。",
+"突变":"遗传物质序列发生改变并可能影响基因功能或遗传性状的事件。",
+"单糖":"不能再水解成更小糖单位的最简单糖类。",
+"多糖":"由大量单糖残基聚合形成、常用于储能或结构支撑的糖类。",
+"葡萄糖":"细胞常用的六碳单糖，是糖酵解的重要起始底物。",
+"糖原":"动物细胞主要的储能多糖，具有高度分支结构，便于快速动员葡萄糖。",
+"纤维素":"由β-1,4糖苷键连接葡萄糖形成的植物细胞壁结构多糖。",
+"脂质":"一类疏水或两亲性生物分子，承担储能、膜结构和信号调节等功能。",
+"甘油三酯":"甘油与三分子脂肪酸形成的中性脂，是动物和植物重要储能形式。",
+"磷脂":"同时具有亲水头部和疏水尾部、构成生物膜双层的两亲性脂质。",
+"类固醇（甾体）":"具有四环甾核结构的一类脂质，包括胆固醇和多种甾体激素。",
+"微团（胶束）":"两亲性分子在水中自组装形成、疏水部分朝内的聚集体。",
+"三羧酸循环（TCA 循环）":"在线粒体基质中氧化乙酰辅酶A、产生还原当量并连接多条代谢途径的循环。",
+"糖酵解":"在细胞质中将葡萄糖分解为丙酮酸并产生少量ATP和NADH的代谢途径。",
+"糖异生":"由乳酸、甘油或生糖氨基酸等非糖前体合成葡萄糖的过程。",
+"β-氧化":"脂酰辅酶A在每轮反应中切下两个碳单位、逐步生成乙酰辅酶A的过程。",
+"尿素循环":"肝脏将有毒氨转化为尿素、实现氮代谢终产物排出的代谢途径。",
+"激素":"由细胞或内分泌组织产生、通过特异性受体调节靶细胞活动的化学信号。",
+"胰岛素":"胰岛β细胞分泌的激素，促进葡萄糖利用和储存并降低血糖。",
+"胰高血糖素":"胰岛α细胞分泌的激素，促进肝糖原分解和糖异生以升高血糖。",
+"环磷酸腺苷":"由ATP生成的第二信使，可通过激活蛋白激酶A调节多种细胞反应。",
+"G 蛋白":"通过GDP/GTP结合状态转换调节效应蛋白活性的信号转导蛋白。"
+};
+function findBrowseNote(t){
+  const m=String(t.m||""), e=String(t.e||"");
+  const keys=[m,m.replace(/[（(][^）)]*[）)]/g,"").trim(),m.split("/")[0].trim(),m.split("又称")[0].trim(),m.replace(/\s+/g,""),e,e.trim(),e.replace(/\s+/g,"")];
+  for(const k of keys) if(k&&BROWSE_REWRITES[k]) return BROWSE_REWRITES[k];
+  for(const k of keys) if(k&&NOTES[k]){
+    let x=String(NOTES[k]).trim();
+    x=x.replace(/^.{0,45}?(?:建立|提出|发现|阐明|发明|证明)[^：:]{0,14}[：:]/,"");
+    x=x.split(/[；;]/)[0].trim().replace(/[。；，,]+$/,"");
+    if(x.length>76){const cut=x.slice(38,76).search(/[，,、；]/);x=x.slice(0,cut>0?38+cut:68).replace(/[，,、；]+$/,"");}
+    return x?x+"。":"";
+  }
+  return "指"+m+"这一类结构或过程，具体作用需结合所在章节理解。";
+}
+function browseNote(t){return esc(findBrowseNote(t));}
 function $(sel){ return document.querySelector(sel); }
 const app = document.getElementById("app");
 function setView(cls){ app.className = cls || ""; }
@@ -1603,6 +1758,93 @@ function setAccent(bid){ document.documentElement.style.setProperty('--accent', 
 
 /* ============ 会话 ============ */
 let sess = null;
+
+let browseSess = null;
+function getBrowsePrefs(bid){const p=state[bid].browsePrefs||{};return {random:p.random!==false,loop:p.loop!==false};}
+function validBrowseRound(bid,r){
+  if(!r||!Array.isArray(r.ids))return false;
+  const all=DATA[bid]._terms.map(t=>t._id);
+  if(r.ids.length!==all.length||new Set(r.ids).size!==all.length)return false;
+  const valid=new Set(all);return r.ids.every(id=>valid.has(id));
+}
+function saveBrowsePos(){
+  if(!browseSess||!state[browseSess.bid])return;
+  state[browseSess.bid].browseRound={ids:browseSess.ids.slice(),pos:browseSess.pos,round:browseSess.round||1,loop:!!browseSess.loop,random:!!browseSess.random,flipped:!!browseSess.flipped,done:!!browseSess.done};
+  saveState();
+}
+function renderBrowseSetup(bid){
+  if(browseSess)saveBrowsePos();browseSess=null;sess=null;
+  const b=DATA[bid],prefs=getBrowsePrefs(bid),saved=state[bid].browseRound,canResume=validBrowseRound(bid,saved)&&!saved.done;
+  setAccent(bid);setView("browse-setup");
+  const resumeHtml=canResume
+    ? `<div class="browse-resume"><strong>上次翻到：第 ${saved.round||1} 轮 · 第 ${Math.min(saved.pos+1,b._terms.length)} / ${b._terms.length} 张</strong><p>继续后会恢复到上次的词条和正反面。</p></div>`
+    : (saved&&saved.done?`<div class="browse-resume"><strong>上一轮已经翻完</strong><p>可以从头再翻一轮，原来的背诵记录不会受到影响。</p></div>`:"");
+  const actions=canResume
+    ? `<div class="browse-actions"><button class="btn primary" data-act="browse-start" data-bid="${bid}">继续上次翻阅</button><button class="btn sec" data-act="browse-restart" data-bid="${bid}">从头开始</button></div>`
+    : `<div class="browse-actions"><button class="btn primary" data-act="browse-start" data-bid="${bid}">${saved&&saved.done?"再翻一轮":"开始翻阅"} ›</button></div>`;
+  app.innerHTML=`
+    <div class="pickerhead"><button class="back" data-act="home">‹</button><div class="title" style="font-size:18px;font-weight:800">随手翻翻</div><button class="pickbtn" data-act="pick-book">换词书</button></div>
+    <div class="scroll browse-setup-scroll">
+      <div class="paper browse-intro"><div class="eyebrow">CASUAL BROWSE · 轻量浏览</div><h1>一张一张，随手翻</h1><p>先看英文，想一想中文含义；翻到背面，再看一句话解释。这里不判对错，也不改动原有背诵记录。</p><div class="browse-current">当前词书：${esc(b.title)} · 共 ${b._terms.length} 个词条</div></div>
+      <div class="paper browse-settings">
+        <div class="browse-setting"><div class="browse-setting-label">卡片顺序</div><div class="browse-options">
+          <button class="browse-choice ${prefs.random?"":"active"}" data-act="browse-pref" data-bid="${bid}" data-pref="random" data-value="0">按章节顺序</button>
+          <button class="browse-choice ${prefs.random?"active":""}" data-act="browse-pref" data-bid="${bid}" data-pref="random" data-value="1">随机打乱</button>
+        </div></div>
+        <div class="browse-setting"><div class="browse-setting-label">翻完全部词条后</div><div class="browse-options">
+          <button class="browse-choice ${prefs.loop?"active":""}" data-act="browse-pref" data-bid="${bid}" data-pref="loop" data-value="1">自动循环，再看一轮</button>
+          <button class="browse-choice ${prefs.loop?"":"active"}" data-act="browse-pref" data-bid="${bid}" data-pref="loop" data-value="0">本轮结束就停</button>
+        </div></div><p class="browse-explain">循环开启时，翻完本轮全部词条后才会进入下一轮；随机模式每轮重新打乱。</p>
+      </div>${resumeHtml}${actions}<div class="spacer"></div>
+    </div>`;
+}
+function startBrowse(bid,restart){
+  const saved=state[bid].browseRound;
+  if(!restart&&validBrowseRound(bid,saved)&&!saved.done){
+    browseSess={bid,ids:saved.ids.slice(),pos:Math.max(0,Math.min(saved.pos,saved.ids.length-1)),round:saved.round||1,loop:!!saved.loop,random:!!saved.random,flipped:!!saved.flipped,done:false};
+  }else{
+    const prefs=getBrowsePrefs(bid),all=DATA[bid]._terms.map(t=>t._id);
+    browseSess={bid,ids:prefs.random?shuffle(all):all,pos:0,round:1,loop:prefs.loop,random:prefs.random,flipped:false,done:false};
+  }
+  renderBrowseCard();
+}
+function renderBrowseCard(){
+  if(!browseSess)return renderBrowseSetup(curBook());if(browseSess.done)return renderBrowseDone();
+  const bid=browseSess.bid,b=DATA[bid];let term=b._terms.find(t=>t._id===browseSess.ids[browseSess.pos]);
+  if(!term){browseSess.ids=b._terms.map(t=>t._id);browseSess.pos=0;browseSess.round=1;browseSess.flipped=false;term=b._terms[0];}
+  if(!term)return renderBrowseSetup(bid);
+  const pos=browseSess.pos+1,total=browseSess.ids.length,note=browseNote(term),enClass=term.e.length>48?"long":term.e.length>27?"medium":"";
+  setAccent(bid);setView("browse");
+  app.innerHTML=`
+    <div class="topbar"><button class="back" data-act="home">‹</button><div class="title">随手翻翻 · ${esc(b.title)}</div><div class="meta">${pos}/${total}</div><button class="undo" data-act="browse-settings">设置</button></div>
+    <div class="progwrap"><div class="prog"><span class="mode">${browseSess.loop?"循环浏览":"单轮浏览"} · 第 ${browseSess.round} 轮</span><span>${esc(term._ch||"")}</span></div><div class="bar"><i style="width:${Math.round(pos/total*100)}%"></i></div></div>
+    <div class="scroll"><div class="browse-instruction">先自己回忆含义，再轻触卡片翻面</div>
+      <button class="browse-card ${browseSess.flipped?"flipped":""}" type="button" data-act="browse-flip" aria-label="翻转卡片"><span class="browse-inner">
+        <span class="browse-face front"><span class="tape ${bid==="bio"?"o":""}"></span><span class="browse-kicker">ENGLISH · TERM</span><span class="browse-term ${enClass}">${esc(term.e)}</span>
+          ${term.p&&term.p!=="/"?`<span class="browse-pron">${esc(term.p)}</span>`:""}<span class="browse-chapter">${esc(term._ch||"")}</span><span class="browse-tap">轻触卡片 · 查看中文释义</span></span>
+        <span class="browse-face back"><span class="browse-meaning-label">中文释义</span><span class="browse-meaning">${esc(term.m)}</span><span class="browse-note"><b>一句话解释</b>${note}</span><span class="browse-chapter">${esc(term._ch||"")}</span></span>
+      </span></button>
+      <div class="browse-instruction">${browseSess.flipped?"已显示背面 · 点击卡片可返回英文":"正面只显示英文，试着先回忆再翻面"}</div><div class="spacer"></div>
+    </div>
+    <div class="footbar browse-foot"><button class="btn sec" data-act="browse-prev" ${pos===1?"disabled":""}>上一张</button><button class="btn sec" data-act="browse-flip">${browseSess.flipped?"看正面":"翻到背面"}</button><button class="btn primary" data-act="browse-next">${pos===total?(browseSess.loop?"下一轮 ↻":"完成本轮 ✓"):"下一张 ›"}</button></div>`;
+  saveBrowsePos();
+}
+function advanceBrowse(direction){
+  if(!browseSess||browseSess.done)return;
+  if(direction<0){if(browseSess.pos<=0)return;browseSess.pos--;browseSess.flipped=false;}
+  else if(browseSess.pos<browseSess.ids.length-1){browseSess.pos++;browseSess.flipped=false;}
+  else if(browseSess.loop){browseSess.round++;const all=DATA[browseSess.bid]._terms.map(t=>t._id);browseSess.ids=browseSess.random?shuffle(all):all;browseSess.pos=0;browseSess.flipped=false;}
+  else browseSess.done=true;
+  saveBrowsePos();if(browseSess.done)renderBrowseDone();else renderBrowseCard();
+}
+function renderBrowseDone(){
+  if(!browseSess)return renderBrowseSetup(curBook());const b=DATA[browseSess.bid];setAccent(browseSess.bid);setView("browse-done");
+  app.innerHTML=`<div class="topbar"><button class="back" data-act="home">‹</button><div class="title">随手翻翻 · 本轮完成</div></div>
+    <div class="scroll"><div class="paper browse-done"><div class="symbol">✓</div><h2>这一轮翻完了</h2><p>《${esc(b.title)}》的 ${b._terms.length} 个词条已经全部看过。<br>背诵进度没有被修改。</p>
+      <button class="btn primary" data-act="browse-restart">从头再翻一轮</button><button class="btn sec" style="margin-top:9px" data-act="browse-settings">调整浏览设置</button></div></div>`;
+  saveBrowsePos();
+}
+
 function startSession(bid, mode, ids, pos){
   const r = state[bid].newRound;
   // 同一轮词书队列才恢复作答缓存，换书 / 新一轮一律从干净状态开始
@@ -2111,6 +2353,7 @@ function dayCardHtml(bid){
 
 function renderHome(){
   sess = null;
+  browseSess = null;
   setView("home");
   const bid = curBook(), b = DATA[bid];
   const pending = pendingIds(bid).length;
@@ -2160,6 +2403,8 @@ function renderHome(){
           <span class="ar">›</span>
         </button>
       </div>
+
+      <button class="bigbtn browse-entry" data-act="browse" data-bid="${bid}"><span class="ic">↻</span><span class="tx"><span class="t1">随手翻翻</span><span class="t2">逐张查看英文、中文释义和一句话解释 · 不计入背诵进度</span></span><span class="ar">›</span></button>
 
       ${dayCardHtml(bid)}
 
@@ -2637,12 +2882,16 @@ app.addEventListener("click", e=>{
   const bid = el.dataset.bid || curBook();
 
   /* —— 首页 / 词书 —— */
-  if(act==="pick-book"){ renderBookPicker(); return; }
+  if(act==="pick-book"){
+    if(browseSess)saveBrowsePos();browseSess=null;renderBookPicker();return;
+  }
   if(act==="set-book"){
+    browseSess=null;
     state.curBook = el.dataset.book==="bio" ? "bio" : "cell";
     saveState(); renderHome(); return;
   }
   if(act==="home"){
+    if(browseSess)saveBrowsePos();browseSess=null;
     if(sess && sess.recheck) doRecheck(false);   // 离开前自动保持原判，不丢进度
     else if(sess && sess.mode==="study") savePos();
     else if(sess && sess.mode==="review") saveReview();
@@ -2653,6 +2902,16 @@ app.addEventListener("click", e=>{
   if(act==="recheck-miss"){ doRecheck(true); return; }
   if(act==="new"){ startNew(bid); return; }
   if(act==="review"){ startReview(bid); return; }
+  if(act==="browse"){renderBrowseSetup(bid);return;}
+  if(act==="browse-pref"){
+    const prefs=getBrowsePrefs(bid);prefs[el.dataset.pref]=el.dataset.value==="1";state[bid].browsePrefs=prefs;saveState();renderBrowseSetup(bid);return;
+  }
+  if(act==="browse-start"){startBrowse(bid,false);return;}
+  if(act==="browse-restart"){startBrowse(bid,true);return;}
+  if(act==="browse-settings"){renderBrowseSetup(bid);return;}
+  if(act==="browse-flip"){if(!browseSess||browseSess.done)return;browseSess.flipped=!browseSess.flipped;saveBrowsePos();renderBrowseCard();return;}
+  if(act==="browse-prev"){advanceBrowse(-1);return;}
+  if(act==="browse-next"){advanceBrowse(1);return;}
 
   /* —— 间隔巩固的纯判断：只看单词想意思 —— */
   if(act==="study-judge"){
@@ -2776,6 +3035,7 @@ app.addEventListener("click", e=>{
 
 /* 直接关页面 / 切后台也存一次，避免只在点击按钮时才落盘 */
 function persistNow(){
+  if(browseSess){saveBrowsePos();return;}
   if(!sess || sess.recheck) return;
   if(sess.mode==="study") savePos();
   else if(sess.mode==="review") saveReview();
